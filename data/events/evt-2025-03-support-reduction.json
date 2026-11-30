@@ -1,0 +1,314 @@
+{
+  "id": "evt-2025-03-support-reduction",
+  "kind": "past",
+  "title": "Customer Support reduced by 15%",
+  "date": "2025-03-10",
+  "category": "layoff",
+  "summary": "Customer Support was cut from 44 to 38 people to reduce running costs. People Operations ran the process for the 6 departures over the following two months.",
+  "epicentres": [
+    "cs-support",
+    "ppl-ops"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "cs-support",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.82,
+      "title": "Ticket backlog doubles",
+      "reason": "With 6 of 44 agents gone, each remaining agent carries about 17% more tickets. The open backlog grew from about 90 to about 180 within six weeks.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "keeps the average backlog below 150 open tickets"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "cs-support",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.58,
+      "title": "First replies slip past 2 hours",
+      "reason": "The thinner rota leaves night and weekend shifts with 3 agents instead of 4. Median first reply moved from 1.4 hours to 2.9 hours.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "first response within 2 hours"
+        }
+      ]
+    },
+    {
+      "id": "fx03",
+      "node": "cs-support",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.41,
+      "title": "Triage rules cut repeat tickets",
+      "reason": "The remaining team wrote 40 saved answers and a tiering rule for the commonest questions. Repeat contacts about the same issue fell by roughly a fifth after nine months.",
+      "evidence": []
+    },
+    {
+      "id": "fx04",
+      "node": "ppl-ops",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.64,
+      "title": "Six departures take 18 days of staff time",
+      "reason": "Each of the 6 departures needs a 1:1 and a contract change, about 3 days of People Operations time each. This competed with the normal spring benefits renewal.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-severance",
+          "quote": "a one-to-one meeting with every affected person"
+        }
+      ]
+    },
+    {
+      "id": "fx05",
+      "node": "ppl-ops",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.22,
+      "title": "A reusable layoff checklist exists",
+      "reason": "The team wrote a step-by-step checklist covering notice letters, access removal and payroll hand-off. It is now the template for any later staffing change.",
+      "evidence": []
+    },
+    {
+      "id": "fx06",
+      "node": "eng-core",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.46,
+      "title": "Bug reports arrive late and thin",
+      "reason": "With fewer agents to reproduce issues, escalations reached engineers with less detail. Core Platform spent about a day a week asking customers for logs.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "escalated to Core Platform within 8 hours"
+        }
+      ]
+    },
+    {
+      "id": "fx07",
+      "node": "prod-pm",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.28,
+      "title": "Feature requests stop reaching the roadmap",
+      "reason": "Agents stopped tagging requests when the queue was long. The monthly request digest dropped from about 60 items to about 15.",
+      "evidence": []
+    },
+    {
+      "id": "fx08",
+      "node": "ppl-ld",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.36,
+      "title": "Triage retraining takes 4 sessions",
+      "reason": "Learning & Development ran four half-day sessions to teach the remaining agents the new tiering rules, pulling them off the queue each time.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "3 weeks of training from Learning & Development"
+        }
+      ]
+    },
+    {
+      "id": "fx09",
+      "node": "ppl-ld",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Cross-training course gets reused",
+      "reason": "The triage course was recorded and became part of onboarding for every new agent, saving about 2 trainer days per intake.",
+      "evidence": []
+    },
+    {
+      "id": "fx10",
+      "node": "cs",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.52,
+      "title": "Satisfaction score drops 9 points",
+      "reason": "Longer waits showed up directly in the quarterly customer survey, which fell from 82 to 73. The department head had to report the dip to the Executive Office.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "cs",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.45,
+      "title": "Cost per ticket falls 12%",
+      "reason": "Once triage settled, 38 agents handled the same volume as 44 had. The department saves about 270k a year on salaries and seats.",
+      "evidence": []
+    },
+    {
+      "id": "fx12",
+      "node": "fin-payroll",
+      "via": "ppl-ops",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.55,
+      "title": "Six final pay runs in ten days",
+      "reason": "Each leaver is owed 4 weeks of salary plus 2 weeks per year of service, so Payroll calculated and paid six separate settlements, about 1 day each.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-severance",
+          "quote": "4 weeks of salary plus 2 weeks for each full year of service"
+        }
+      ]
+    },
+    {
+      "id": "fx13",
+      "node": "fin-legal",
+      "via": "ppl-ops",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.5,
+      "title": "Six contract changes need legal review",
+      "reason": "Each exit agreement had to be checked before notice went out. Legal & Compliance spent about 2 days per person, delaying two customer contract reviews.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-severance",
+          "quote": "reviews every contract change before notice is issued"
+        }
+      ]
+    },
+    {
+      "id": "fx14",
+      "node": "ops-it",
+      "via": "ppl-ops",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Six sets of access removed in one week",
+      "reason": "IT Helpdesk had to close laptops, accounts and ticketing seats on each last day, adding about 2 hours of work per person.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-security-access",
+          "quote": "all access is removed by the end of the last working day"
+        }
+      ]
+    },
+    {
+      "id": "fx15",
+      "node": "ops-it",
+      "via": "ppl-ops",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.2,
+      "title": "Six fewer ticketing licences cut tool cost",
+      "reason": "Releasing 6 agent seats and laptops lowered the yearly licence and hardware bill by about 9k.",
+      "evidence": []
+    },
+    {
+      "id": "fx16",
+      "node": "cs-am",
+      "via": "cs",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.5,
+      "title": "Account managers field angry renewals",
+      "reason": "Customers who waited on tickets raised it at renewal. Each of the 12 account managers spent about 3 extra hours a week on service complaints.",
+      "evidence": []
+    },
+    {
+      "id": "fx17",
+      "node": "sales-ent",
+      "via": "cs-am",
+      "hop": 3,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.27,
+      "title": "Expansion deals slip by a quarter",
+      "reason": "Account managers had less time to spot upsell chances, so 3 expansion deals worth about 400k moved to the following quarter.",
+      "evidence": []
+    },
+    {
+      "id": "fx18",
+      "node": "sales-ent",
+      "via": "cs-am",
+      "hop": 3,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.18,
+      "title": "Fewer unhappy references to repair",
+      "reason": "After service recovered, customers were again willing to act as references, restoring about 2 reference calls a month.",
+      "evidence": []
+    },
+    {
+      "id": "fx19",
+      "node": "exec",
+      "via": "cs",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.48,
+      "title": "Savings fund two roadmap items",
+      "reason": "The 270k yearly saving was assigned to the routing-engine upgrade and a data hire, both previously unfunded.",
+      "evidence": []
+    },
+    {
+      "id": "fx20",
+      "node": "fin-fpa",
+      "via": "exec",
+      "hop": 3,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Forecast improves by 270k a year",
+      "reason": "Planning & Budgets booked the saving into the next forecast cycle, helping meet the cost target for the year.",
+      "evidence": []
+    },
+    {
+      "id": "fx21",
+      "node": "eng-qa",
+      "via": "eng-core",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.24,
+      "title": "Known-issues list goes stale",
+      "reason": "With thin bug reports from Core Platform, Quality Assurance updated the known-issues list only monthly instead of weekly, so Support lost a reference it relies on.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "prompt": "Move Customer Support to a four-day week",
+  "interpret": null,
+  "record": {
+    "id": "run-support-four-day-week",
+    "kind": "prediction",
+    "title": "Move Customer Support to a four-day week",
+    "category": "policy",
+    "summary": "All 38 Customer Support agents move to a four-day week on unchanged pay, with days off staggered so each weekday still has cover.",
+    "epicentres": [
+      "cs-support",
+      "ppl-ops"
+    ],
+    "effects": [
+      {
+        "id": "fx01",
+        "node": "cs-support",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.72,
+        "title": "Weekly agent hours fall by 20%",
+        "reason": "Staggered days off remove about 7 to 8 full-time equivalents of cover. The last time Support lost 6 agents the backlog doubled, and every shift still needs at least 4 agents.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-support-sla",
+            "quote": "every shift needs at least 4 agents on duty"
+          },
+          {
+            "type": "event",
+            "id": "evt-2025-03-support-reduction",
+            "quote": "The open backlog grew from about 90 to about 180 within six weeks"
+          }
+        ]
+      },
+      {
+        "id": "fx02",
+        "node": "cs-support",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "positive",
+        "strength": 0.36,
+        "title": "Morale and sick leave improve quickly",
+        "reason": "Agents get a fixed extra day off. Short-term sickness days are expected to fall by about a quarter.",
+        "evidence": []
+      },
+      {
+        "id": "fx03",
+        "node": "cs-support",
+        "via": null,
+        "hop": 0,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.54,
+        "title": "Agent turnover falls from 22% to 14%",
+        "reason": "Support work is high-stress and the extra day off is a strong reason to stay, saving about 3 replacement hires a year.",
+        "evidence": []
+      },
+      {
+        "id": "fx04",
+        "node": "ppl-ops",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "38 rota and contract changes in 10 working days",
+        "reason": "Each agent needs a new schedule agreed and recorded, and rota changes need 10 working days notice, about half a day of People Operations time each.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-remote-work",
+            "quote": "Changes to a rota need 10 working days notice"
+          }
+        ]
+      },
+      {
+        "id": "fx05",
+        "node": "ppl-ops",
+        "via": null,
+        "hop": 0,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.25,
+        "title": "Fewer exit processes to run",
+        "reason": "With fewer agents leaving, People Operations handles about 3 fewer exits and replacement hires a year.",
+        "evidence": []
+      },
+      {
+        "id": "fx06",
+        "node": "fin-payroll",
+        "via": "ppl-ops",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.34,
+        "title": "38 pay records re-coded to a 4-day pattern",
+        "reason": "Pay stays the same but hours change, so Payroll & Accounting re-codes 38 records and updates overtime rules, about 2 days.",
+        "evidence": []
+      },
+      {
+        "id": "fx07",
+        "node": "fin-legal",
+        "via": "ppl-ops",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.45,
+        "title": "Contract wording for 38 people to check",
+        "reason": "Legal & Compliance must confirm that a four-day week on the same pay does not change holiday or overtime rights, about 3 days of work.",
+        "evidence": []
+      },
+      {
+        "id": "fx08",
+        "node": "eng-core",
+        "via": "cs-support",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.3,
+        "title": "Fewer agents to reproduce reported bugs",
+        "reason": "With 20% fewer agent hours, escalations to Core Platform arrive with less detail, as they did after the 2025 reduction.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-support-sla",
+            "quote": "escalated to Core Platform within 8 hours"
+          },
+          {
+            "type": "event",
+            "id": "evt-2025-03-support-reduction",
+            "quote": "escalations reached engineers with less detail"
+          }
+        ]
+      },
+      {
+        "id": "fx09",
+        "node": "prod-pm",
+        "via": "cs-support",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.2,
+        "title": "Feature requests logged less often",
+        "reason": "Busier agents tag fewer feature requests, so the monthly digest shrinks.",
+        "evidence": []
+      },
+      {
+        "id": "fx10",
+        "node": "ppl-ld",
+        "via": "cs-support",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.42,
+        "title": "Training of 8 new agents needs 3 weeks each",
+        "reason": "Hiring 8 extra agents means Learning & Development must run an extra training intake before they take live tickets.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-support-sla",
+            "quote": "3 weeks of training from Learning & Development"
+          }
+        ]
+      },
+      {
+        "id": "fx11",
+        "node": "ops-it",
+        "via": "cs-support",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.24,
+        "title": "Rota and schedule tool settings rebuilt",
+        "reason": "IT Helpdesk reconfigures the ticketing tool's shift rules and queue assignment for staggered days, about 3 days.",
+        "evidence": []
+      },
+      {
+        "id": "fx12",
+        "node": "cs",
+        "via": "cs-support",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.55,
+        "title": "Satisfaction score slips below 80",
+        "reason": "Longer replies as seen in 2025 push the quarterly score from 82 to about 76 until extra agents join.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2025-03-support-reduction",
+            "quote": "the quarterly customer survey, which fell from 82 to 73"
+          }
+        ]
+      },
+      {
+        "id": "fx13",
+        "node": "cs",
+        "via": "cs-support",
+        "hop": 1,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.4,
+        "title": "Automatic routing offsets part of the lost hours",
+        "reason": "Since the ticketing tool upgrade handled tickets 18% faster, the department can hold service levels with 8 extra agents instead of 12.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2024-03-ticketing-migration",
+            "quote": "Automatic routing cuts handling time 18%"
+          }
+        ]
+      },
+      {
+        "id": "fx14",
+        "node": "cs-am",
+        "via": "cs",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.3,
+        "title": "Account managers get more slow-reply calls",
+        "reason": "Customers who wait longer raise it at renewal, taking about 2 extra hours a week from each account manager.",
+        "evidence": []
+      },
+      {
+        "id": "fx15",
+        "node": "exec",
+        "via": "cs",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.32,
+        "title": "Extra 8 roles cost about 360k a year",
+        "reason": "To keep first replies within 2 hours the department asks for 8 more agents, and a change above 250k needs Executive Office approval.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-budget-approval",
+            "quote": "Budget changes above 250k need Executive Office approval"
+          }
+        ]
+      },
+      {
+        "id": "fx16",
+        "node": "fin-fpa",
+        "via": "exec",
+        "hop": 3,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.36,
+        "title": "Forecast gains a 360k yearly cost",
+        "reason": "Planning & Budgets adds the 8 extra roles to the forecast, partly offset by lower recruitment of replacements.",
+        "evidence": []
+      },
+      {
+        "id": "fx17",
+        "node": "people",
+        "via": "ppl-ld",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.22,
+        "title": "Head of People signs off a new work pattern",
+        "reason": "The first four-day team needs a policy ruling on pay, holiday accrual and public holidays, about a week of the head's time.",
+        "evidence": []
+      },
+      {
+        "id": "fx18",
+        "node": "ppl-talent",
+        "via": "people",
+        "hop": 3,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.46,
+        "title": "8 agent roles to fill within 45 working days",
+        "reason": "Talent Acquisition must recruit 8 agents while Support still has to meet its first-reply target.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "Talent Acquisition targets 45 working days from approval to signed offer"
+          }
+        ]
+      }
+    ]
+  }
+}

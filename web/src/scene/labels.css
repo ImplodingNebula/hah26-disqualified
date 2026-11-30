@@ -1,0 +1,197 @@
+/* Node and stratum labels. Positioned by the scene every frame. */
+.labels {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.node-label,
+.stratum-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.node-label {
+  --r: 12px;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+.node-label[data-on='1'] {
+  opacity: var(--fade, 1);
+}
+/* Units unrelated to the selected one step out entirely. */
+.node-label[data-dim='1'] {
+  opacity: 0;
+}
+
+.node-label .name {
+  position: absolute;
+  left: 0;
+  top: calc(var(--r) + 5px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 118px;
+  text-align: center;
+  text-wrap: balance;
+  font-stretch: 86%;
+  font-size: 12.5px;
+  font-weight: 540;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--bone-2);
+  text-shadow:
+    0 0 3px var(--ink),
+    0 0 6px var(--ink),
+    0 1px 0 var(--ink);
+  transition:
+    color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+.node-label[data-pos='above'] .name {
+  top: auto;
+  bottom: calc(var(--r) + 5px);
+}
+.node-label[data-pos='right'] .name {
+  top: 0;
+  left: calc(var(--r) + 7px);
+  transform: translateY(-50%);
+  text-align: left;
+}
+.node-label[data-pos='left'] .name {
+  top: 0;
+  left: auto;
+  right: calc(var(--r) + 7px);
+  transform: translateY(-50%);
+  text-align: right;
+}
+.node-label[data-name='0'] .name {
+  opacity: 0;
+}
+.node-label[data-kind='department'] .name,
+.node-label[data-kind='executive'] .name {
+  font-stretch: 84%;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone);
+  max-width: 140px;
+}
+.node-label:is([data-state='pos-long'], [data-state='pos-short'], [data-state='neg-short'], [data-state='neg-long'], [data-state='neutral'], [data-sel='1'])
+  .name {
+  color: var(--bone);
+}
+
+/* Step number on a unit of the causal path in focus: how many steps it is from the start. */
+.node-label::before {
+  content: attr(data-step);
+  position: absolute;
+  right: calc(var(--r) * 0.7 + 2px);
+  bottom: calc(var(--r) * 0.7 + 2px);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--gold);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 220ms var(--ease-out),
+    scale 220ms var(--ease-out);
+}
+.node-label[data-step]:not([data-step=''])::before {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Effect arrows sit to the right of the node, bottoms aligned. */
+.node-label .arrows {
+  position: absolute;
+  left: calc(var(--r) * 0.8 + 5px);
+  bottom: calc(var(--r) * -0.5);
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+}
+.arrow-back {
+  stroke: var(--ink);
+  opacity: 0.82;
+}
+.arrow {
+  display: block;
+  opacity: 0;
+  transform: scaleY(0.3);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+.arrow[data-dir='down'] {
+  rotate: 180deg;
+  transform-origin: 50% 0%;
+}
+.node-label[data-hits='1'] .arrow[data-i='0'],
+.node-label[data-hits='2'] .arrow:is([data-i='0'], [data-i='1']),
+.node-label[data-hits='3'] .arrow {
+  opacity: 1;
+  transform: none;
+}
+.labels[data-view='short'] .arrow[data-h='long'],
+.labels[data-view='long'] .arrow[data-h='short'] {
+  opacity: 0.22;
+}
+.node-label[data-hits='0'] .arrow {
+  opacity: 0;
+}
+
+.stratum-label {
+  font-stretch: 70%;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-3);
+  white-space: nowrap;
+  padding-right: 10px;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.stratum-label[data-on='1'] {
+  opacity: 1;
+}
+.stratum-label::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--bone-3);
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-label,
+  .arrow,
+  .stratum-label {
+    transition: none;
+  }
+}

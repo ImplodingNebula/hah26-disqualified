@@ -1,0 +1,194 @@
+{
+  "id": "evt-2023-09-routing-science-formed",
+  "kind": "past",
+  "title": "Routing Science split out of Core Platform",
+  "date": "2023-09-18",
+  "category": "new-team",
+  "summary": "Fourteen specialists who build optimisation models and traffic prediction left Core Platform to form their own team under Engineering. Core Platform dropped from 56 to 42 people.",
+  "epicentres": [
+    "eng-data",
+    "eng-core"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "eng-data",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.5,
+      "title": "New team needs 6 weeks to settle",
+      "reason": "The team had to set up its own planning, review and release routine. Little model work shipped in the first 6 weeks.",
+      "evidence": []
+    },
+    {
+      "id": "fx02",
+      "node": "eng-data",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.78,
+      "title": "Model releases move to monthly",
+      "reason": "With its own roadmap the team stopped waiting for Core Platform's two-week release slots, and shipped a model update about every month instead of every quarter.",
+      "evidence": []
+    },
+    {
+      "id": "fx03",
+      "node": "eng-core",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.55,
+      "title": "Core loses 14 of 56 engineers",
+      "reason": "A quarter of the team left for the new group. The routing engine still needed the same upkeep, so releases carried fewer new features.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-release-quality",
+          "quote": "ships a scheduled release every 2 weeks"
+        }
+      ]
+    },
+    {
+      "id": "fx04",
+      "node": "eng-core",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.5,
+      "title": "Smaller team reviews code faster",
+      "reason": "At 42 people, code reviews took about 1.5 days instead of 3, and the two-week release stopped being missed.",
+      "evidence": []
+    },
+    {
+      "id": "fx05",
+      "node": "sales-se",
+      "via": "eng-data",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.42,
+      "title": "Benchmark results arrive every quarter",
+      "reason": "Solutions Engineering began receiving a quarterly benchmark pack, which cut the time to prepare a customer pilot from 6 days to 3.",
+      "evidence": []
+    },
+    {
+      "id": "fx06",
+      "node": "eng-qa",
+      "via": "eng-core",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Two test routes to verify",
+      "reason": "Model changes and platform changes now arrived separately, so Quality Assurance had to build an extra test pass of about 2 days per release.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-release-quality",
+          "quote": "Quality Assurance sign-off within 3 working days of the build being delivered"
+        }
+      ]
+    },
+    {
+      "id": "fx07",
+      "node": "eng-infra",
+      "via": "eng-core",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.35,
+      "title": "A second deploy pipeline is needed",
+      "reason": "Routing Science wanted to deploy models independently, so Infrastructure built and ran a second pipeline, about 3 weeks of work.",
+      "evidence": []
+    },
+    {
+      "id": "fx08",
+      "node": "prod-pm",
+      "via": "eng-core",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Two backlogs to prioritise",
+      "reason": "Product Management had to rank requests for two teams instead of one, adding about a day a week of planning meetings.",
+      "evidence": []
+    },
+    {
+      "id": "fx09",
+      "node": "cs-support",
+      "via": "eng-core",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.36,
+      "title": "Routing complaints fixed faster",
+      "reason": "Route-quality tickets now went straight to the specialist team, and the share of critical routing tickets resolved in the same day rose from 45% to 70%.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "escalated to Core Platform within 8 hours"
+        }
+      ]
+    },
+    {
+      "id": "fx10",
+      "node": "eng",
+      "via": "eng-core",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Department headcount plan reshuffled",
+      "reason": "The head of Engineering redrew the headcount plan to show two teams, which delayed the autumn hiring plan by about 3 weeks.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "fin-fpa",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.32,
+      "title": "Budget split into two cost centres",
+      "reason": "Moving 14 people was a change above 5 percent of the team's budget, so Planning & Budgets treated it as a budget change and spent about 3 days redrawing the allocation.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-budget-approval",
+          "quote": "Moves above 5 percent are treated as a budget change"
+        }
+      ]
+    },
+    {
+      "id": "fx12",
+      "node": "sales-ent",
+      "via": "sales-se",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.35,
+      "title": "Demos show real route savings",
+      "reason": "Enterprise reps began quoting the benchmark's 11% fuel-saving range in proposals, which helped two large fleet deals close earlier.",
+      "evidence": []
+    },
+    {
+      "id": "fx13",
+      "node": "mkt-brand",
+      "via": "prod-pm",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.25,
+      "title": "Case studies cite measured savings",
+      "reason": "Brand & Content used the new benchmark numbers in 3 case studies, so website claims became specific instead of general.",
+      "evidence": []
+    }
+  ]
+}

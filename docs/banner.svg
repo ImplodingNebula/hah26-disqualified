@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Aftershock - see how a business change ripples through a company">
+  <defs>
+    <radialGradient id="haze" cx="72%" cy="62%" r="70%">
+      <stop offset="0" stop-color="#2a1a3d"/>
+      <stop offset="0.55" stop-color="#171029"/>
+      <stop offset="1" stop-color="#09080c"/>
+    </radialGradient>
+    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffc24d"/>
+      <stop offset="0.55" stop-color="#ff7a3c"/>
+      <stop offset="1" stop-color="#e2557f"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffc24d" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ffc24d" stop-opacity="0.05"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8a5c" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ff8a5c" stop-opacity="0.05"/>
+    </radialGradient>
+    <radialGradient id="orchid" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b06be0" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#b06be0" stop-opacity="0.05"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="url(#haze)"/>
+
+  <!-- Floor: contour lines and one ripple -->
+  <g fill="none" stroke="#6f63d6" stroke-opacity="0.22" stroke-width="1">
+    <path d="M560 268 C 700 244, 820 286, 960 262 S 1140 250, 1200 270"/>
+    <path d="M520 286 C 680 262, 840 300, 1000 280 S 1150 272, 1200 288"/>
+    <path d="M640 250 C 760 236, 880 262, 1010 246 S 1150 236, 1200 250"/>
+  </g>
+  <g fill="none" stroke="#ff3d5a">
+    <ellipse cx="968" cy="262" rx="46" ry="9" stroke-opacity="0.5" stroke-width="1.4"/>
+    <ellipse cx="968" cy="262" rx="82" ry="16" stroke-opacity="0.22" stroke-width="1"/>
+  </g>
+
+  <!-- Three strata: executive, departments, teams -->
+  <ellipse cx="900" cy="212" rx="250" ry="50" fill="url(#orchid)" stroke="#b06be0" stroke-opacity="0.75" stroke-width="1.4"/>
+  <ellipse cx="900" cy="142" rx="158" ry="32" fill="url(#coral)" stroke="#ff8a5c" stroke-opacity="0.8" stroke-width="1.4"/>
+  <ellipse cx="900" cy="78" rx="62" ry="13" fill="url(#gold)" stroke="#ffc24d" stroke-opacity="0.9" stroke-width="1.4"/>
+
+  <!-- Hierarchy lines -->
+  <g fill="none" stroke-width="1.2" stroke-opacity="0.45">
+    <path d="M900 62 L 822 128" stroke="#ff8a5c"/>
+    <path d="M900 62 L 900 126" stroke="#ff8a5c"/>
+    <path d="M900 62 L 984 128" stroke="#ff8a5c"/>
+    <path d="M822 128 L 742 204" stroke="#b06be0"/>
+    <path d="M822 128 L 838 222" stroke="#b06be0"/>
+    <path d="M900 126 L 912 196" stroke="#b06be0"/>
+    <path d="M984 128 L 968 216" stroke="#b06be0"/>
+    <path d="M984 128 L 1074 204" stroke="#b06be0"/>
+  </g>
+
+  <!-- The cascade: one causal path, lit -->
+  <path d="M968 216 L 984 128 L 900 62" fill="none" stroke="#ff9db0" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M968 216 C 930 236, 880 236, 838 222" fill="none" stroke="#ff9db0" stroke-width="1.8" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+  <!-- Ripples on the team stratum -->
+  <g fill="none" stroke="#ff3d5a">
+    <ellipse cx="968" cy="222" rx="30" ry="6.5" stroke-opacity="0.8" stroke-width="1.5"/>
+    <ellipse cx="968" cy="222" rx="58" ry="12.5" stroke-opacity="0.4" stroke-width="1.1"/>
+    <ellipse cx="968" cy="222" rx="90" ry="19" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+
+  <!-- Nodes -->
+  <g>
+    <polygon points="900,46 912,62 900,78 888,62" fill="#ffd98a" filter="url(#glow)"/>
+    <polygon points="822,112 832,128 822,144 812,128" fill="#f6b48e"/>
+    <polygon points="900,110 910,126 900,142 890,126" fill="#f6b48e"/>
+    <polygon points="984,112 994,128 984,144 974,128" fill="#ff9db0" filter="url(#glow)"/>
+    <circle cx="742" cy="204" r="7" fill="#e0d2fb"/>
+    <circle cx="838" cy="222" r="7" fill="#ff9db0"/>
+    <circle cx="912" cy="196" r="7" fill="#e0d2fb"/>
+    <circle cx="968" cy="216" r="9" fill="#ff3d5a" filter="url(#glow)"/>
+    <circle cx="1074" cy="204" r="7" fill="#2fe6a0" filter="url(#glow)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Archivo Variable', Archivo, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="64" y="138" font-size="62" font-weight="800" letter-spacing="13" fill="url(#heat)">AFTERSHOCK</text>
+    <text x="68" y="182" font-size="21" font-weight="500" fill="#f7e8d4">See how a business change ripples through a company.</text>
+    <text x="68" y="214" font-size="15" font-weight="500" letter-spacing="1.5" fill="#a08d7f">WHO FEELS IT  -  HOW STRONGLY  -  WHEN  -  WHY</text>
+    <rect x="68" y="238" width="54" height="4" rx="2" fill="url(#heat)"/>
+  </g>
+</svg>

@@ -1,0 +1,225 @@
+{
+  "id": "evt-2023-11-onboarding-moved",
+  "kind": "past",
+  "title": "Onboarding moved from Sales to Customer Success",
+  "date": "2023-11-13",
+  "category": "restructure",
+  "summary": "The 14-person Onboarding team, which takes signed fleets live, moved from reporting to Sales to reporting to Customer Success. Its work and people stayed the same.",
+  "epicentres": [
+    "cs-onboard",
+    "sales",
+    "ppl-ops"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "cs-onboard",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.5,
+      "title": "Team spends 6 weeks settling under new leaders",
+      "reason": "All 14 people kept their salary for 6 months but had new managers, new review cycles and a new weekly meeting pattern. Go-live dates for 5 fleets moved by about a week.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-internal-transfer",
+          "quote": "keep their current salary for 6 months"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "cs-onboard",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.66,
+      "title": "Go-live time falls from 52 to 38 days",
+      "reason": "Onboarding now plans together with Account Management, so handover questions are settled before go-live. Customers reach live routing about two weeks sooner.",
+      "evidence": []
+    },
+    {
+      "id": "fx03",
+      "node": "sales",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.36,
+      "title": "Sales loses 14 people from its count",
+      "reason": "Moving 14 people was far above the limit of 3 transfers per quarter, so the head of Sales had to approve it in writing and the department's reported headcount dropped from 64 to 50.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-internal-transfer",
+          "quote": "No team may lose more than 3 people to internal transfers in the same quarter without approval from its department head"
+        }
+      ]
+    },
+    {
+      "id": "fx04",
+      "node": "sales",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Reps stop chasing go-live problems",
+      "reason": "Sales reps used to spend about 4 hours a week answering questions on go-live status. That time moved back to selling.",
+      "evidence": []
+    },
+    {
+      "id": "fx05",
+      "node": "ppl-ops",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.42,
+      "title": "14 contract changes in one month",
+      "reason": "Each person needed a new reporting line and cost-centre recorded. At about 1 day per 3 people, People Operations spent about 5 days on it, on top of a normal workload.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-internal-transfer",
+          "quote": "updates the contract and records the move within 5 working days of agreement"
+        }
+      ]
+    },
+    {
+      "id": "fx06",
+      "node": "fin-payroll",
+      "via": "ppl-ops",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Fourteen cost-centre changes in payroll",
+      "reason": "Payroll & Accounting recoded 14 salaries to the new department and checked each one against the pay band, about 2 days of work.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-internal-transfer",
+          "quote": "aligns pay to the band of the new role"
+        }
+      ]
+    },
+    {
+      "id": "fx07",
+      "node": "cs-am",
+      "via": "cs-onboard",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.52,
+      "title": "Live accounts are handed over cleanly",
+      "reason": "Account Managers now sit in the same department as Onboarding and receive a written plan for each fleet, so first-quarter renewals checks catch problems earlier.",
+      "evidence": []
+    },
+    {
+      "id": "fx08",
+      "node": "sales-ent",
+      "via": "cs-onboard",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.42,
+      "title": "Reps lose sight of go-live status",
+      "reason": "Enterprise reps no longer saw Onboarding's plans directly and had to ask Customer Success, which slowed 6 expansion conversations by about 2 weeks.",
+      "evidence": []
+    },
+    {
+      "id": "fx09",
+      "node": "sales-ent",
+      "via": "cs-onboard",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.35,
+      "title": "Fewer contract disputes about go-live dates",
+      "reason": "Go-live dates are now promised by Onboarding, not Sales, so disputed delivery dates in contracts fell from about 8 a year to 3.",
+      "evidence": []
+    },
+    {
+      "id": "fx10",
+      "node": "sales-smb",
+      "via": "cs-onboard",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Mid-Market reps wait longer for updates",
+      "reason": "Updates on small fleets moved from a daily chat to a weekly report, which reps found slow for customers who asked every day.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "cs",
+      "via": "cs-onboard",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Department head's team grows by 27%",
+      "reason": "Customer Success went from 52 to 66 people, which raised the head's direct workload and delayed the department's quarterly review by 2 weeks.",
+      "evidence": []
+    },
+    {
+      "id": "fx12",
+      "node": "fin-fpa",
+      "via": "sales",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Budget lines move between departments",
+      "reason": "The Onboarding budget of about 1.4m moved from Sales to Customer Success and had to appear in forecasts within 15 working days.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-budget-approval",
+          "quote": "Budgets moved between departments are reflected in forecasts within 15 working days of approval"
+        }
+      ]
+    },
+    {
+      "id": "fx13",
+      "node": "fin-legal",
+      "via": "sales-ent",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.28,
+      "title": "Contract hand-over clauses rewritten",
+      "reason": "Legal & Compliance updated 18 enterprise contract templates that named Sales as the go-live owner, about 4 days of work.",
+      "evidence": []
+    },
+    {
+      "id": "fx14",
+      "node": "mkt-growth",
+      "via": "sales-smb",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.2,
+      "title": "Leads can be traced to go-live",
+      "reason": "Growth Marketing now receives go-live dates for the fleets it sourced, so it can measure the full path from lead to live customer.",
+      "evidence": []
+    },
+    {
+      "id": "fx15",
+      "node": "exec",
+      "via": "cs",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Go-live promises to customers are kept",
+      "reason": "The share of fleets live by the committed date rose from 61% to 83%, which the Executive Office reports to the board each quarter.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "evt-2024-06-hiring-freeze",
+  "kind": "past",
+  "title": "Company-wide hiring freeze for one quarter",
+  "date": "2024-06-03",
+  "category": "policy",
+  "summary": "The Executive Office froze all external hiring from June to August 2024 to protect cash while a large customer renewal was pending. Only roles approved in writing by the Executive Office could be advertised.",
+  "epicentres": [
+    "ppl-talent",
+    "fin-fpa"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "ppl-talent",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.72,
+      "title": "14 open roles stop mid-process",
+      "reason": "Recruiters had 14 roles at offer or interview stage and had to pause every one. About 30 candidates were told to wait, and 9 of them accepted other offers within a month.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-hiring-approval",
+          "quote": "only roles approved by the Executive Office in writing may be advertised"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "ppl-talent",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "negative",
+      "strength": 0.38,
+      "title": "Candidate pipeline has to be rebuilt",
+      "reason": "After the freeze, the 8 recruiters restarted searches from scratch. The 45 working day target slipped to about 60 working days for the first wave of roles.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-hiring-approval",
+          "quote": "Talent Acquisition targets 45 working days from approval to signed offer"
+        }
+      ]
+    },
+    {
+      "id": "fx03",
+      "node": "fin-fpa",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "positive",
+      "strength": 0.58,
+      "title": "Quarter payroll growth stops",
+      "reason": "With 14 approved roles unfilled, Planning & Budgets avoided about 300k of yearly salary cost and kept the cash forecast flat through the renewal.",
+      "evidence": []
+    },
+    {
+      "id": "fx04",
+      "node": "fin-fpa",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.33,
+      "title": "Freeze reviews add a meeting every 4 weeks",
+      "reason": "The freeze had to be reviewed with the head of People each month, which cost the 6-person team about 2 days per review.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-hiring-approval",
+          "quote": "reviewed every 4 weeks by Planning & Budgets and the head of People"
+        }
+      ]
+    },
+    {
+      "id": "fx05",
+      "node": "eng",
+      "via": "ppl-talent",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.6,
+      "title": "Engineering loses 9 planned hires",
+      "reason": "Nine of the 14 frozen roles were engineering roles, about 8% of the department's planned yearly growth, so the roadmap was cut back to the existing team's capacity.",
+      "evidence": []
+    },
+    {
+      "id": "fx06",
+      "node": "eng",
+      "via": "ppl-talent",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.28,
+      "title": "Low-value projects get dropped",
+      "reason": "Leads had to choose, and 3 internal tools with few users were retired, freeing about 2 engineer-years for customer work.",
+      "evidence": []
+    },
+    {
+      "id": "fx07",
+      "node": "sales",
+      "via": "ppl-talent",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.42,
+      "title": "Sales capacity flat against a higher target",
+      "reason": "Five sales roles stayed empty while the quarterly target rose 8%. Each existing rep carried about one more account in every ten.",
+      "evidence": []
+    },
+    {
+      "id": "fx08",
+      "node": "exec",
+      "via": "fin-fpa",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "positive",
+      "strength": 0.46,
+      "title": "Cash runway extends by about 3 weeks",
+      "reason": "The saved salary spend and flat forecast gave the Executive Office room to agree the customer renewal terms without pressing for early payment.",
+      "evidence": []
+    },
+    {
+      "id": "fx09",
+      "node": "eng-qa",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.55,
+      "title": "Three QA hires never arrive",
+      "reason": "Quality Assurance had 3 of 16 seats planned and still faced the same release schedule, so sign-off times moved from about 2 days to 4 days on large builds.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-release-quality",
+          "quote": "Quality Assurance sign-off within 3 working days of the build being delivered"
+        }
+      ]
+    },
+    {
+      "id": "fx10",
+      "node": "eng-core",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.47,
+      "title": "Roadmap slips by one release",
+      "reason": "Core Platform missed 4 planned engineers, so the routing API refresh moved from the August release to the next one, two weeks later.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "eng-core",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Scope is trimmed to what customers use",
+      "reason": "The slip forced a review of the backlog, and 11 low-demand features were removed. Code reviews got shorter and the next release was cleaner.",
+      "evidence": []
+    },
+    {
+      "id": "fx12",
+      "node": "eng-infra",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.36,
+      "title": "On-call burden rises on a team of 12",
+      "reason": "Two infrastructure hires were due to join the rota. Without them, each engineer was on call about 1 week in 5 instead of the planned 1 in 6, close to the stated limit.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "No engineer may be on call for more than 1 week in 4"
+        }
+      ]
+    },
+    {
+      "id": "fx13",
+      "node": "sales-smb",
+      "via": "sales",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.5,
+      "title": "Two territories stay uncovered",
+      "reason": "Mid-Market Sales could not fill 2 of its 19 planned seats, so two regions received no outbound calls for three months.",
+      "evidence": []
+    },
+    {
+      "id": "fx14",
+      "node": "mkt-growth",
+      "via": "sales-smb",
+      "hop": 3,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Good leads go unworked",
+      "reason": "With fewer reps to follow up, about 120 marketing leads waited more than a week for a call, lowering conversion that quarter.",
+      "evidence": []
+    },
+    {
+      "id": "fx15",
+      "node": "prod-pm",
+      "via": "eng-core",
+      "hop": 3,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.32,
+      "title": "Prioritisation becomes sharper",
+      "reason": "Product Management agreed a smaller list of 12 roadmap items instead of 20 and held to it, which cut mid-sprint changes.",
+      "evidence": []
+    },
+    {
+      "id": "fx16",
+      "node": "cs-support",
+      "via": "eng-qa",
+      "hop": 3,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.22,
+      "title": "Release notes arrive a day late",
+      "reason": "Slower sign-off pushed release notes closer to the release date, and Support sometimes had only a few hours to read them.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-release-quality",
+          "quote": "release notes and known issues at least 1 working day before release"
+        }
+      ]
+    }
+  ]
+}

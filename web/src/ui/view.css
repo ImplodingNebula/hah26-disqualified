@@ -1,0 +1,98 @@
+/* Zoom / reset buttons and the how-to-move reminder, top right of the graph. */
+.viewctl {
+  position: fixed;
+  top: calc(var(--bar-h) + 14px);
+  right: 18px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  transition: right 420ms var(--ease-out);
+}
+.app[data-inspector='open'] .viewctl {
+  right: calc(var(--insp-w) + 26px);
+}
+
+.viewctl-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+.viewctl-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone-2);
+  cursor: pointer;
+  transition:
+    background 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    scale 160ms var(--ease-out);
+}
+.viewctl-btn:hover {
+  background: var(--panel-3);
+  color: var(--gold);
+}
+.viewctl-btn:active {
+  scale: 0.92;
+}
+
+/* The reminder shows until the camera has been moved once; after that it
+   comes back only while the pointer is over the buttons. */
+.viewctl-hint {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--bone-3);
+  text-shadow: 0 0 6px var(--ink);
+  transition:
+    opacity 500ms var(--ease-out),
+    translate 500ms var(--ease-out);
+}
+.viewctl-hint b {
+  font-weight: 620;
+  color: var(--bone-2);
+}
+.viewctl[data-used='1'] .viewctl-hint {
+  opacity: 0;
+  translate: 0 -4px;
+}
+.viewctl[data-used='1']:is(:hover, :focus-within) .viewctl-hint {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.scene canvas {
+  cursor: grab;
+}
+.scene canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 1039px) {
+  .viewctl-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewctl,
+  .viewctl-btn,
+  .viewctl-hint {
+    transition: none;
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "id": "evt-2024-03-ticketing-migration",
+  "kind": "past",
+  "title": "Support ticketing tool replaced",
+  "date": "2024-03-11",
+  "category": "tooling",
+  "summary": "The old email-based ticketing system was replaced with a single ticketing platform that routes, tags and reports on tickets automatically. IT Helpdesk ran the move over five weeks.",
+  "epicentres": [
+    "cs-support",
+    "ops-it"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "ops-it",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.7,
+      "title": "Migration takes 5 weeks of Helpdesk time",
+      "reason": "The 9-person team moved 1,800 saved answers, set up 38 agent accounts and ran two weekend cut-over tests, leaving ordinary laptop and account requests waiting.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "keeps the ticketing tool available 99.5 percent of the time"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "ops-it",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "One tool replaces three, saving 22k a year",
+      "reason": "Retiring the old mailbox system, a separate chat tool and a spreadsheet tracker cut licence cost by about 22k a year and halved support requests to Helpdesk.",
+      "evidence": []
+    },
+    {
+      "id": "fx03",
+      "node": "cs-support",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.65,
+      "title": "Replies slow for two weeks at cut-over",
+      "reason": "Agents used both systems during the move. Median first reply rose from 1.4 hours to 3.1 hours until the old system was closed.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "first response within 2 hours"
+        }
+      ]
+    },
+    {
+      "id": "fx04",
+      "node": "cs-support",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.56,
+      "title": "Automatic routing cuts handling time 18%",
+      "reason": "Tickets are tagged and assigned on arrival, which saves about 3 minutes per ticket across roughly 5,000 tickets a month.",
+      "evidence": []
+    },
+    {
+      "id": "fx05",
+      "node": "eng-core",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.5,
+      "title": "Bug reports arrive with logs attached",
+      "reason": "The new form requires customer name, steps and logs, so engineers stopped asking for details. Escalations to Core Platform dropped by about 30% in the first year.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-support-sla",
+          "quote": "escalated to Core Platform within 8 hours"
+        }
+      ]
+    },
+    {
+      "id": "fx06",
+      "node": "prod-pm",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Feature requests tagged in one click",
+      "reason": "Agents now tag requests as they reply, so the monthly request digest grew from about 15 items to about 80 usable ones.",
+      "evidence": []
+    },
+    {
+      "id": "fx07",
+      "node": "ppl-ld",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.45,
+      "title": "Training takes a day for every agent",
+      "reason": "Learning & Development ran 5 training sessions so all 38 agents could use the new tool, and had to move the manager coaching programme by a month.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-training-budget",
+          "quote": "Mandatory training must be completed within 30 days of assignment"
+        }
+      ]
+    },
+    {
+      "id": "fx08",
+      "node": "eng-qa",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Known issues sync without retyping",
+      "reason": "Quality Assurance's known-issues list now feeds Support's reply templates directly, removing a weekly manual copy that took half a day.",
+      "evidence": []
+    },
+    {
+      "id": "fx09",
+      "node": "cs",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.35,
+      "title": "Satisfaction dips for a month",
+      "reason": "Slower replies during cut-over lowered the monthly survey score from 82 to 78 before it recovered.",
+      "evidence": []
+    },
+    {
+      "id": "fx10",
+      "node": "cs",
+      "via": "cs-support",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.42,
+      "title": "Hourly backlog dashboard for leaders",
+      "reason": "The department head can see backlog by hour and moves agents between shifts, cutting breaches of the 150-ticket backlog limit from 4 months to 1 a year.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "ppl-ops",
+      "via": "ops-it",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.25,
+      "title": "Joiner and leaver forms rebuilt",
+      "reason": "People Operations had to recreate its starter and leaver request forms in the new tool, about 3 days of work.",
+      "evidence": []
+    },
+    {
+      "id": "fx12",
+      "node": "ops",
+      "via": "ops-it",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.35,
+      "title": "Vendor spend consolidated into one contract",
+      "reason": "The IT & Workplace department now manages one supplier instead of three, with a single annual review rather than three renewals.",
+      "evidence": []
+    },
+    {
+      "id": "fx13",
+      "node": "ops-sec",
+      "via": "ops",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Security review of the new vendor takes 3 weeks",
+      "reason": "Security had to check the vendor's access controls and admin accounts before go-live, which delayed other review work.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-security-access",
+          "quote": "Security reviews privileged access every quarter"
+        }
+      ]
+    },
+    {
+      "id": "fx14",
+      "node": "fin-legal",
+      "via": "ops-sec",
+      "hop": 3,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Data-processing contract needs review",
+      "reason": "Legal & Compliance spent about 4 days checking the vendor's data-protection terms because customer tickets contain personal details.",
+      "evidence": []
+    }
+  ]
+}

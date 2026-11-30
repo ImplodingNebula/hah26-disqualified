@@ -1,0 +1,98 @@
+{
+  "company": {
+    "name": "Fernhollow Software",
+    "tagline": "Route-planning software for delivery fleets",
+    "headcount": 412,
+    "note": "Fictional company. All data is invented for demonstration."
+  },
+  "levels": [
+    { "id": 0, "name": "Executive" },
+    { "id": 1, "name": "Departments" },
+    { "id": 2, "name": "Teams" }
+  ],
+  "nodes": [
+    { "id": "exec", "name": "Executive Office", "short": "EXEC", "level": 0, "kind": "executive", "parent": null, "headcount": 6, "description": "CEO, COO and chiefs of staff. Sets strategy, approves budgets above 250k and owns delivery deadlines to the board." },
+
+    { "id": "eng", "name": "Engineering", "short": "ENG", "level": 1, "kind": "department", "parent": "exec", "headcount": 106, "description": "Builds and runs the routing platform and the driver apps." },
+    { "id": "product", "name": "Product & Design", "short": "PROD", "level": 1, "kind": "department", "parent": "exec", "headcount": 26, "description": "Decides what gets built and how it should work for dispatchers and drivers." },
+    { "id": "sales", "name": "Sales", "short": "SALES", "level": 1, "kind": "department", "parent": "exec", "headcount": 50, "description": "Wins new fleet customers and expands existing contracts." },
+    { "id": "marketing", "name": "Marketing", "short": "MKT", "level": 1, "kind": "department", "parent": "exec", "headcount": 20, "description": "Generates demand and owns the public voice of the company." },
+    { "id": "cs", "name": "Customer Success", "short": "CS", "level": 1, "kind": "department", "parent": "exec", "headcount": 66, "description": "Gets customers live, keeps them running and renews them." },
+    { "id": "finance", "name": "Finance & Legal", "short": "FIN", "level": 1, "kind": "department", "parent": "exec", "headcount": 22, "description": "Plans budgets, pays people and vendors, and manages contracts and compliance." },
+    { "id": "people", "name": "People", "short": "PPL", "level": 1, "kind": "department", "parent": "exec", "headcount": 22, "description": "Hires, trains and looks after employees; runs every staffing change." },
+    { "id": "ops", "name": "IT & Workplace", "short": "OPS", "level": 1, "kind": "department", "parent": "exec", "headcount": 22, "description": "Internal tools, security and offices." },
+
+    { "id": "eng-core", "name": "Core Platform", "short": "CORE", "level": 2, "kind": "team", "parent": "eng", "headcount": 42, "description": "Owns the routing engine, APIs and the dispatcher web app. The largest coding team." },
+    { "id": "eng-mobile", "name": "Mobile Apps", "short": "MOBILE", "level": 2, "kind": "team", "parent": "eng", "headcount": 18, "description": "Builds the driver apps for Android and iOS." },
+    { "id": "eng-data", "name": "Routing Science", "short": "DATA", "level": 2, "kind": "team", "parent": "eng", "headcount": 14, "description": "Optimisation models, traffic prediction and analytics." },
+    { "id": "eng-qa", "name": "Quality Assurance", "short": "QA", "level": 2, "kind": "team", "parent": "eng", "headcount": 16, "description": "Tests every release before it reaches customers." },
+    { "id": "eng-infra", "name": "Infrastructure", "short": "INFRA", "level": 2, "kind": "team", "parent": "eng", "headcount": 12, "description": "Cloud hosting, deploy pipeline and on-call reliability." },
+
+    { "id": "prod-pm", "name": "Product Management", "short": "PM", "level": 2, "kind": "team", "parent": "product", "headcount": 9, "description": "Owns the roadmap and prioritises work for the engineering teams." },
+    { "id": "prod-design", "name": "Design", "short": "DESIGN", "level": 2, "kind": "team", "parent": "product", "headcount": 11, "description": "Interface and interaction design for web and mobile." },
+    { "id": "prod-research", "name": "User Research", "short": "RSRCH", "level": 2, "kind": "team", "parent": "product", "headcount": 4, "description": "Interviews dispatchers and drivers; feeds findings into the roadmap." },
+
+    { "id": "sales-ent", "name": "Enterprise Sales", "short": "ENT", "level": 2, "kind": "team", "parent": "sales", "headcount": 22, "description": "Sells to fleets above 500 vehicles; long contracts with custom terms." },
+    { "id": "sales-smb", "name": "Mid-Market Sales", "short": "MID", "level": 2, "kind": "team", "parent": "sales", "headcount": 17, "description": "High-volume sales to smaller fleets." },
+    { "id": "sales-se", "name": "Solutions Engineering", "short": "SE", "level": 2, "kind": "team", "parent": "sales", "headcount": 9, "description": "Technical demos, pilots and integration scoping for deals." },
+
+    { "id": "mkt-growth", "name": "Growth Marketing", "short": "GROWTH", "level": 2, "kind": "team", "parent": "marketing", "headcount": 10, "description": "Campaigns, events and lead generation." },
+    { "id": "mkt-brand", "name": "Brand & Content", "short": "BRAND", "level": 2, "kind": "team", "parent": "marketing", "headcount": 8, "description": "Website, case studies, launch messaging." },
+
+    { "id": "cs-support", "name": "Customer Support", "short": "SUPPORT", "level": 2, "kind": "team", "parent": "cs", "headcount": 38, "description": "Answers tickets and calls from dispatchers and drivers around the clock." },
+    { "id": "cs-onboard", "name": "Onboarding", "short": "ONBOARD", "level": 2, "kind": "team", "parent": "cs", "headcount": 14, "description": "Takes a newly signed fleet from contract to live routing." },
+    { "id": "cs-am", "name": "Account Management", "short": "ACCTS", "level": 2, "kind": "team", "parent": "cs", "headcount": 12, "description": "Owns renewals and health of live accounts." },
+
+    { "id": "fin-fpa", "name": "Planning & Budgets", "short": "BUDGET", "level": 2, "kind": "team", "parent": "finance", "headcount": 6, "description": "Forecasts, department budgets and headcount plans." },
+    { "id": "fin-payroll", "name": "Payroll & Accounting", "short": "PAYROLL", "level": 2, "kind": "team", "parent": "finance", "headcount": 9, "description": "Salaries, severance payments, vendor invoices and the books." },
+    { "id": "fin-legal", "name": "Legal & Compliance", "short": "LEGAL", "level": 2, "kind": "team", "parent": "finance", "headcount": 5, "description": "Customer contracts, employment law and data-protection compliance." },
+
+    { "id": "ppl-talent", "name": "Talent Acquisition", "short": "HIRING", "level": 2, "kind": "team", "parent": "people", "headcount": 8, "description": "Recruits for every department." },
+    { "id": "ppl-ld", "name": "Learning & Development", "short": "L&D", "level": 2, "kind": "team", "parent": "people", "headcount": 5, "description": "Training programmes, reskilling and manager coaching." },
+    { "id": "ppl-ops", "name": "People Operations", "short": "PPL OPS", "level": 2, "kind": "team", "parent": "people", "headcount": 7, "description": "Runs layoffs, transfers, contracts, benefits and employee relations." },
+
+    { "id": "ops-it", "name": "IT Helpdesk", "short": "IT", "level": 2, "kind": "team", "parent": "ops", "headcount": 9, "description": "Laptops, accounts and internal software for all staff." },
+    { "id": "ops-sec", "name": "Security", "short": "SEC", "level": 2, "kind": "team", "parent": "ops", "headcount": 6, "description": "Security reviews, access control and audits." },
+    { "id": "ops-fac", "name": "Workplace", "short": "OFFICE", "level": 2, "kind": "team", "parent": "ops", "headcount": 5, "description": "Offices, desks and on-site services." }
+  ],
+  "edges": [
+    { "id": "d01", "source": "eng-core", "target": "eng-qa", "kind": "delivers", "label": "ships builds to", "weight": 0.9 },
+    { "id": "d02", "source": "eng-mobile", "target": "eng-qa", "kind": "delivers", "label": "ships builds to", "weight": 0.7 },
+    { "id": "d03", "source": "eng-infra", "target": "eng-core", "kind": "supports", "label": "runs the deploy pipeline for", "weight": 0.8 },
+    { "id": "d04", "source": "eng-infra", "target": "eng-mobile", "kind": "supports", "label": "runs the build pipeline for", "weight": 0.5 },
+    { "id": "d05", "source": "eng-data", "target": "eng-core", "kind": "delivers", "label": "supplies routing models to", "weight": 0.7 },
+    { "id": "d06", "source": "prod-pm", "target": "eng-core", "kind": "informs", "label": "sets the roadmap for", "weight": 0.8 },
+    { "id": "d07", "source": "prod-pm", "target": "eng-mobile", "kind": "informs", "label": "sets the roadmap for", "weight": 0.6 },
+    { "id": "d08", "source": "prod-design", "target": "eng-mobile", "kind": "delivers", "label": "hands designs to", "weight": 0.7 },
+    { "id": "d09", "source": "prod-design", "target": "eng-core", "kind": "delivers", "label": "hands designs to", "weight": 0.5 },
+    { "id": "d10", "source": "prod-research", "target": "prod-pm", "kind": "informs", "label": "feeds findings to", "weight": 0.6 },
+    { "id": "d11", "source": "eng-qa", "target": "cs-support", "kind": "delivers", "label": "hands releases and known issues to", "weight": 0.7 },
+    { "id": "d12", "source": "cs-support", "target": "eng-core", "kind": "informs", "label": "escalates bugs to", "weight": 0.8 },
+    { "id": "d13", "source": "cs-support", "target": "prod-pm", "kind": "informs", "label": "passes feature requests to", "weight": 0.5 },
+    { "id": "d14", "source": "sales-se", "target": "sales-ent", "kind": "supports", "label": "runs demos and pilots for", "weight": 0.8 },
+    { "id": "d15", "source": "sales-ent", "target": "cs-onboard", "kind": "delivers", "label": "hands signed fleets to", "weight": 0.8 },
+    { "id": "d16", "source": "sales-smb", "target": "cs-onboard", "kind": "delivers", "label": "hands signed fleets to", "weight": 0.7 },
+    { "id": "d17", "source": "cs-onboard", "target": "cs-am", "kind": "delivers", "label": "hands live accounts to", "weight": 0.7 },
+    { "id": "d18", "source": "cs-am", "target": "sales-ent", "kind": "informs", "label": "flags expansion deals to", "weight": 0.5 },
+    { "id": "d19", "source": "mkt-growth", "target": "sales-smb", "kind": "delivers", "label": "sends leads to", "weight": 0.8 },
+    { "id": "d20", "source": "mkt-growth", "target": "sales-ent", "kind": "delivers", "label": "sends leads to", "weight": 0.5 },
+    { "id": "d21", "source": "mkt-brand", "target": "mkt-growth", "kind": "supports", "label": "writes campaign content for", "weight": 0.6 },
+    { "id": "d22", "source": "prod-pm", "target": "mkt-brand", "kind": "informs", "label": "briefs launches to", "weight": 0.5 },
+    { "id": "d23", "source": "fin-fpa", "target": "eng", "kind": "funds", "label": "sets the budget for", "weight": 0.8 },
+    { "id": "d24", "source": "fin-fpa", "target": "sales", "kind": "funds", "label": "sets the budget for", "weight": 0.6 },
+    { "id": "d25", "source": "fin-fpa", "target": "exec", "kind": "informs", "label": "reports forecasts to", "weight": 0.7 },
+    { "id": "d26", "source": "fin-payroll", "target": "ppl-ops", "kind": "supports", "label": "processes pay changes for", "weight": 0.7 },
+    { "id": "d27", "source": "fin-legal", "target": "sales-ent", "kind": "supports", "label": "reviews contracts for", "weight": 0.6 },
+    { "id": "d28", "source": "fin-legal", "target": "ppl-ops", "kind": "supports", "label": "advises on employment law for", "weight": 0.7 },
+    { "id": "d29", "source": "ppl-talent", "target": "eng", "kind": "supports", "label": "recruits for", "weight": 0.7 },
+    { "id": "d30", "source": "ppl-talent", "target": "sales", "kind": "supports", "label": "recruits for", "weight": 0.5 },
+    { "id": "d31", "source": "ppl-ld", "target": "cs-support", "kind": "supports", "label": "trains new agents for", "weight": 0.6 },
+    { "id": "d32", "source": "ppl-ld", "target": "eng-core", "kind": "supports", "label": "runs reskilling for", "weight": 0.4 },
+    { "id": "d33", "source": "ops-it", "target": "cs-support", "kind": "supports", "label": "runs the ticketing tools for", "weight": 0.6 },
+    { "id": "d34", "source": "ops-it", "target": "ppl-ops", "kind": "supports", "label": "equips joiners and leavers for", "weight": 0.5 },
+    { "id": "d35", "source": "ops-sec", "target": "eng-infra", "kind": "supports", "label": "reviews security for", "weight": 0.6 },
+    { "id": "d36", "source": "ops-sec", "target": "fin-legal", "kind": "informs", "label": "reports audit findings to", "weight": 0.4 },
+    { "id": "d37", "source": "ops-fac", "target": "ppl-ops", "kind": "supports", "label": "arranges desks and moves for", "weight": 0.3 },
+    { "id": "d38", "source": "eng-data", "target": "sales-se", "kind": "informs", "label": "supplies benchmark results to", "weight": 0.4 }
+  ]
+}

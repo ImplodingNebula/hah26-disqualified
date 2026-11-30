@@ -1,0 +1,212 @@
+{
+  "id": "evt-2025-09-access-review",
+  "kind": "past",
+  "title": "Quarterly access review and security training made mandatory",
+  "date": "2025-09-08",
+  "category": "policy",
+  "summary": "Every manager must now confirm their team's system access each quarter, and all staff must complete a yearly security course. Security runs the review and IT Helpdesk applies the changes.",
+  "epicentres": [
+    "ops-sec",
+    "ops-it"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "ops-sec",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.6,
+      "title": "First review covers 412 accounts in 3 weeks",
+      "reason": "The 6-person Security team prepared account lists for every manager and chased 74 late confirmations by hand.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-security-access",
+          "quote": "Security reviews privileged access every quarter"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "ops-sec",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.66,
+      "title": "Stale admin accounts fall from 61 to 4",
+      "reason": "Unconfirmed access is removed on day 11, so unused administrator accounts disappear within two review cycles.",
+      "evidence": []
+    },
+    {
+      "id": "fx03",
+      "node": "ops-it",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.55,
+      "title": "Helpdesk handles 190 access-change tickets",
+      "reason": "Removing or changing access after the first review created about 190 tickets in two weeks, roughly 3 working days for each of the 9 team members.",
+      "evidence": []
+    },
+    {
+      "id": "fx04",
+      "node": "ops-it",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.35,
+      "title": "Leaver accounts no longer stay open",
+      "reason": "Because the new ticketing tool already tracks starters and leavers in one queue, closing leaver accounts by the end of the last day became routine.",
+      "evidence": [
+        {
+          "type": "event",
+          "id": "evt-2024-03-ticketing-migration",
+          "quote": "the new tool tracks tickets, tags and reports in one place"
+        }
+      ]
+    },
+    {
+      "id": "fx05",
+      "node": "eng-infra",
+      "via": "ops-sec",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.45,
+      "title": "Infrastructure confirms 40 privileged accounts",
+      "reason": "The team of 12 had to confirm production and deploy access for each person and automated service within 10 working days, a task of about 2 days for the team lead.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-security-access",
+          "quote": "managers must confirm each person's access within 10 working days"
+        }
+      ]
+    },
+    {
+      "id": "fx06",
+      "node": "fin-legal",
+      "via": "ops-sec",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Audit evidence is ready for customer checks",
+      "reason": "Legal & Compliance receives a signed review summary each quarter, which answers customer security questions without extra searches.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-security-access",
+          "quote": "sends the summary to Legal & Compliance within 10 working days of the review closing"
+        }
+      ]
+    },
+    {
+      "id": "fx07",
+      "node": "ops",
+      "via": "ops-sec",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Audit findings fall from 14 to 3",
+      "reason": "Open access findings in the external audit dropped sharply once reviews became routine.",
+      "evidence": []
+    },
+    {
+      "id": "fx08",
+      "node": "exec",
+      "via": "ops",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Board receives a clean audit summary",
+      "reason": "The Executive Office can show enterprise customers and the board that access is reviewed every quarter and completion of training is 98%.",
+      "evidence": []
+    },
+    {
+      "id": "fx09",
+      "node": "cs-support",
+      "via": "ops-it",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Agents lose 1 hour each to training",
+      "reason": "All 38 agents had to finish the course within 30 days, taking about 38 agent-hours from the queue during a busy month.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-training-budget",
+          "quote": "Managers must release staff for up to 5 days of training per year"
+        }
+      ]
+    },
+    {
+      "id": "fx10",
+      "node": "ppl-ops",
+      "via": "ops-it",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.35,
+      "title": "Leaver dates must reach IT 5 days ahead",
+      "reason": "People Operations now has to send the leaving date to IT Helpdesk at least 5 working days beforehand, which changed its checklist for every leaver.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-security-access",
+          "quote": "People Operations sends IT Helpdesk the leaving date at least 5 working days beforehand"
+        }
+      ]
+    },
+    {
+      "id": "fx11",
+      "node": "ppl-ld",
+      "via": "cs-support",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Learning & Development books 412 course slots",
+      "reason": "L&D scheduled the training in waves so that no team lost more than 20 percent of its staff at once, taking about 6 days of its 5-person capacity.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-training-budget",
+          "quote": "no more than 20 percent of a team is away at once"
+        }
+      ]
+    },
+    {
+      "id": "fx12",
+      "node": "sales-ent",
+      "via": "fin-legal",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.35,
+      "title": "Security questionnaires answered in 2 days",
+      "reason": "Enterprise Sales now answers customer security forms using the quarterly evidence, cutting reply time from 9 days to 2.",
+      "evidence": []
+    },
+    {
+      "id": "fx13",
+      "node": "eng-core",
+      "via": "eng-infra",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Deploy keys rotated, two releases delayed",
+      "reason": "Removing unused keys broke two deployment jobs, and Core Platform's release dates moved by a day each.",
+      "evidence": []
+    }
+  ]
+}

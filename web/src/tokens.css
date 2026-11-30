@@ -1,0 +1,66 @@
+/* Shared palette and metrics. The effect-state colours are mirrored in src/lib/impact.ts. */
+:root {
+  /* Ground: near-black with a trace of aubergine, so the coloured foreground carries the look. */
+  --ink: #09080c;
+  --ground: #0f0d13;
+  --panel: #16131b;
+  --panel-2: #1f1a26;
+  --panel-3: #2a2333;
+  --seam: rgba(255, 224, 200, 0.12);
+  --seam-strong: rgba(255, 224, 200, 0.3);
+
+  /* Text: warm cream, stepping down. (Names kept from the first palette.) */
+  --bone: #f7e8d4;
+  --bone-2: #d3bea9;
+  --bone-3: #a08d7f;
+
+  /* Accents: gold for figures, ember for actions, rose and plum for secondary tints. */
+  --ember: #ff7a3c;
+  --gold: #ffc24d;
+  --rose: #e2557f;
+  --plum: #6b2b55;
+  --heat: linear-gradient(100deg, var(--gold), var(--ember) 55%, var(--rose));
+
+  /* Effect states. Cool green reads against the dark ground; loss is crimson, clear of the ember accent. */
+  --pos-long: #2fe6a0;
+  --pos-short: #a5f3d3;
+  --neg-short: #ff9db0;
+  --neg-long: #ff3d5a;
+  --neutral: #f7e8d4;
+
+  --font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bar-h: 56px;
+  --rail-w: 312px;
+  --rail-w-closed: 52px;
+  --insp-w: 420px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--bone);
+  color: var(--ink);
+}

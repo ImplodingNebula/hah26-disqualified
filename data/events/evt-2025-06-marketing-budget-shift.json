@@ -1,0 +1,236 @@
+{
+  "id": "evt-2025-06-marketing-budget-shift",
+  "kind": "past",
+  "title": "20% of Marketing budget moved to Engineering",
+  "date": "2025-06-16",
+  "category": "budget",
+  "summary": "The Executive Office moved 20% of the Marketing yearly budget, about 320k, to Engineering to fund contractors and the routing-engine upgrade.",
+  "epicentres": [
+    "marketing",
+    "eng"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "marketing",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.7,
+      "title": "Campaign spend cut by about 320k",
+      "reason": "Three of 14 planned events and two paid campaigns were cancelled. The change was above 250k, so it needed Executive Office sign-off and was reflected in forecasts within 15 working days.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-budget-approval",
+          "quote": "Budgets moved between departments are reflected in forecasts within 15 working days of approval"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "marketing",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Brand awareness lags the following year",
+      "reason": "With fewer events, inbound website enquiries from new fleet names fell by about 15% over the year.",
+      "evidence": []
+    },
+    {
+      "id": "fx03",
+      "node": "eng",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "positive",
+      "strength": 0.6,
+      "title": "Engineering gains 320k for contractors",
+      "reason": "The money funds 6 contractors for 9 months, which brings extra capacity while hiring is still slow.",
+      "evidence": [
+        {
+          "type": "event",
+          "id": "evt-2024-06-hiring-freeze",
+          "quote": "hiring was paused for a quarter and the engineering roadmap was cut back"
+        }
+      ]
+    },
+    {
+      "id": "fx04",
+      "node": "eng",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.55,
+      "title": "Platform upgrade ships two quarters sooner",
+      "reason": "Extra capacity lets the routing-engine upgrade finish by March instead of September, which also supports longer customer contracts.",
+      "evidence": []
+    },
+    {
+      "id": "fx05",
+      "node": "mkt-growth",
+      "via": "marketing",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.66,
+      "title": "Lead volume falls 22%",
+      "reason": "Growth Marketing's 10 people lost about 3 events and a paid-search programme, so monthly qualified leads fell from about 900 to 700.",
+      "evidence": []
+    },
+    {
+      "id": "fx06",
+      "node": "mkt-brand",
+      "via": "marketing",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Case-study programme halved",
+      "reason": "Brand & Content went from 8 case studies a year to 4, because customer video shoots and agency fees were cut.",
+      "evidence": []
+    },
+    {
+      "id": "fx07",
+      "node": "exec",
+      "via": "marketing",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.26,
+      "title": "Board asks about pipeline risk",
+      "reason": "The approval needed two Executive Office meetings, and the board asked for a pipeline report each month for two months.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-budget-approval",
+          "quote": "Budget changes above 250k need Executive Office approval"
+        }
+      ]
+    },
+    {
+      "id": "fx08",
+      "node": "exec",
+      "via": "marketing",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Delivery dates to the board are met",
+      "reason": "Funding the upgrade removed the main risk to the board's product delivery milestone.",
+      "evidence": []
+    },
+    {
+      "id": "fx09",
+      "node": "sales-smb",
+      "via": "mkt-growth",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.62,
+      "title": "Lead supply to Mid-Market falls by a fifth",
+      "reason": "Mid-Market Sales relies on Growth Marketing for most of its leads. Its 17 reps lost about 200 leads a month and missed the quarterly new-logo target by 12%.",
+      "evidence": []
+    },
+    {
+      "id": "fx10",
+      "node": "sales-smb",
+      "via": "mkt-growth",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "negative",
+      "strength": 0.36,
+      "title": "Pipeline gap shows as fewer new customers",
+      "reason": "The lead shortfall carries into the next two quarters because deals take about 5 months to close.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "sales-ent",
+      "via": "mkt-growth",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Fewer events for senior contacts",
+      "reason": "Enterprise Sales lost two industry events where it usually meets fleet directors, so 4 expected first meetings did not happen.",
+      "evidence": []
+    },
+    {
+      "id": "fx12",
+      "node": "cs-onboard",
+      "via": "sales-smb",
+      "hop": 3,
+      "horizon": "short",
+      "polarity": "positive",
+      "strength": 0.32,
+      "title": "Onboarding gets breathing room",
+      "reason": "With fewer new fleets arriving, Onboarding went from about 6 new fleets a month to 5, and cleared its waiting list of 3 fleets.",
+      "evidence": []
+    },
+    {
+      "id": "fx13",
+      "node": "eng-core",
+      "via": "eng",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.62,
+      "title": "Contractors clear 40% of the technical backlog",
+      "reason": "Six contractors worked on the oldest fixes and test coverage, and the backlog of items older than a year dropped from 85 to about 50.",
+      "evidence": []
+    },
+    {
+      "id": "fx14",
+      "node": "eng-qa",
+      "via": "eng",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.36,
+      "title": "Contractor code adds extra test work",
+      "reason": "Quality Assurance had to review contractor builds that did not follow in-house test conventions, adding about 1 day per release.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-release-quality",
+          "quote": "Quality Assurance sign-off within 3 working days of the build being delivered"
+        }
+      ]
+    },
+    {
+      "id": "fx15",
+      "node": "fin-fpa",
+      "via": "eng",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Three forecast revisions in one quarter",
+      "reason": "Planning & Budgets reissued the forecast three times as Marketing and Engineering lines changed, costing about 4 days.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-budget-approval",
+          "quote": "reviews every budget request within 10 working days"
+        }
+      ]
+    },
+    {
+      "id": "fx16",
+      "node": "cs-support",
+      "via": "eng-core",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.4,
+      "title": "Fewer open bugs reach customers",
+      "reason": "With the older fixes cleared, repeat tickets about known bugs fell by about 15%.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.env
+node_modules/
+web/dist/
+.venv/
+__pycache__/
+.pytest_cache/
+data/cache/auto-*.json
+data/cache/.embeddings-*.json
+
+# Browser test logs
+.playwright-cli/

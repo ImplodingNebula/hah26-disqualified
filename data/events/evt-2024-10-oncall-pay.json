@@ -1,0 +1,231 @@
+{
+  "id": "evt-2024-10-oncall-pay",
+  "kind": "past",
+  "title": "Paid on-call rota for Infrastructure and Core Platform",
+  "date": "2024-10-07",
+  "category": "policy",
+  "summary": "On-call duty became a formal weekly rota with a flat allowance, shared by Infrastructure and Core Platform engineers. Before this, on-call was unpaid and informal.",
+  "epicentres": [
+    "eng-infra",
+    "eng-core",
+    "fin-payroll"
+  ],
+  "effects": [
+    {
+      "id": "fx01",
+      "node": "eng-infra",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "positive",
+      "strength": 0.55,
+      "title": "Rota volunteers rise from 4 to 9",
+      "reason": "With a paid allowance, 5 more engineers joined the rota. Everyone could be on call 1 week in 4 or less instead of 1 in 3.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "No engineer may be on call for more than 1 week in 4"
+        }
+      ]
+    },
+    {
+      "id": "fx02",
+      "node": "eng-infra",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.38,
+      "title": "Rota planning adds 2 days a month",
+      "reason": "Infrastructure had to draw up a rota, handle swaps and keep records for payroll. Two hires were still missing after the hiring freeze, so cover was thin in the first month.",
+      "evidence": [
+        {
+          "type": "event",
+          "id": "evt-2024-06-hiring-freeze",
+          "quote": "two infrastructure roles were left empty and on-call load rose"
+        }
+      ]
+    },
+    {
+      "id": "fx03",
+      "node": "eng-infra",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.62,
+      "title": "Night incidents resolved 35% faster",
+      "reason": "A rested, rostered engineer acknowledges alerts within 15 minutes, and median night incident time fell from 3.2 hours to 2.1 hours.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "acknowledge a critical alert within 15 minutes"
+        }
+      ]
+    },
+    {
+      "id": "fx04",
+      "node": "eng-core",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "positive",
+      "strength": 0.45,
+      "title": "Core engineers join the rota",
+      "reason": "Eight of the 42 Core Platform engineers volunteered, giving the team direct knowledge of production problems in their code.",
+      "evidence": []
+    },
+    {
+      "id": "fx05",
+      "node": "eng-core",
+      "via": null,
+      "hop": 0,
+      "horizon": "long",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Rota duty costs about 6% of feature time",
+      "reason": "Engineers on call do little planned work during a night call week, which removed about 6% of Core Platform's feature capacity.",
+      "evidence": []
+    },
+    {
+      "id": "fx06",
+      "node": "fin-payroll",
+      "via": null,
+      "hop": 0,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Monthly allowance run adds a day of work",
+      "reason": "Payroll & Accounting added a monthly run for about 20 engineers and 4 weekly rate bands, taking about 1 extra day each month.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "Each week on call is paid as a flat allowance"
+        }
+      ]
+    },
+    {
+      "id": "fx07",
+      "node": "ppl-ops",
+      "via": "fin-payroll",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.25,
+      "title": "Time-off-in-lieu records need tracking",
+      "reason": "People Operations now records each out-of-hours call-out and the matching day off, about half a day a month.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "earn time off in lieu, recorded by People Operations"
+        }
+      ]
+    },
+    {
+      "id": "fx08",
+      "node": "ops-sec",
+      "via": "eng-infra",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.3,
+      "title": "Security joins incident reviews",
+      "reason": "Possible data exposure must be reported to Security within an hour, so Security began attending 2 or 3 reviews each quarter.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "reported to Security within 1 hour"
+        }
+      ]
+    },
+    {
+      "id": "fx09",
+      "node": "eng-mobile",
+      "via": "eng-infra",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.35,
+      "title": "Build outages are fixed overnight",
+      "reason": "Mobile Apps releases used to stall when the build pipeline failed at night. With a rostered engineer, stalls fell from about 6 a year to 2.",
+      "evidence": []
+    },
+    {
+      "id": "fx10",
+      "node": "eng",
+      "via": "eng-infra",
+      "hop": 1,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.4,
+      "title": "Allowance adds about 140k a year to the budget",
+      "reason": "Roughly 20 engineers each on call about 13 weeks a year add a recurring cost the department had not planned.",
+      "evidence": []
+    },
+    {
+      "id": "fx11",
+      "node": "fin-fpa",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "short",
+      "polarity": "negative",
+      "strength": 0.35,
+      "title": "New yearly cost added to the forecast",
+      "reason": "Planning & Budgets reviewed the 140k request and inserted it into the Engineering forecast within the review window.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-budget-approval",
+          "quote": "reviews every budget request within 10 working days"
+        }
+      ]
+    },
+    {
+      "id": "fx12",
+      "node": "ppl-talent",
+      "via": "eng",
+      "hop": 2,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Offer acceptance improves from 62% to 71%",
+      "reason": "Candidates for infrastructure and platform roles saw a paid rota as a sign of a mature team, and fewer turned down offers.",
+      "evidence": []
+    },
+    {
+      "id": "fx13",
+      "node": "exec",
+      "via": "fin-fpa",
+      "hop": 3,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.3,
+      "title": "Uptime rises to 99.9%",
+      "reason": "The Executive Office could tell the board the platform met its uptime target for the first time, supporting a 3-year contract renewal.",
+      "evidence": []
+    },
+    {
+      "id": "fx14",
+      "node": "cs-support",
+      "via": "eng-core",
+      "hop": 1,
+      "horizon": "long",
+      "polarity": "positive",
+      "strength": 0.55,
+      "title": "Outage tickets fall 28%",
+      "reason": "Support is told of any customer-facing incident within 30 minutes, so agents answer with a status update before customers write in.",
+      "evidence": [
+        {
+          "type": "policy",
+          "id": "pol-oncall",
+          "quote": "Customer Support is told of any incident affecting customers within 30 minutes"
+        }
+      ]
+    }
+  ]
+}

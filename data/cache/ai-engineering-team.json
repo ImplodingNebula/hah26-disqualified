@@ -1,0 +1,481 @@
+{
+  "prompt": "Lay off 30% of the Core Platform team and form a new AI Engineering team",
+  "interpret": {
+    "addsNode": true,
+    "node": {
+      "name": "AI Engineering",
+      "short": "AI",
+      "kind": "team",
+      "headcount": 12,
+      "description": "Builds machine-learning models and AI tooling for the routing engine, test automation and driver apps. Works closely with Routing Science and Infrastructure."
+    },
+    "suggestedLevel": 2,
+    "suggestedParent": "eng"
+  },
+  "record": {
+    "id": "run-ai-engineering-team",
+    "kind": "prediction",
+    "title": "Lay off 30% of Core Platform and form AI Engineering",
+    "category": "layoff",
+    "summary": "Thirteen of Core Platform's 42 engineers are made redundant, leaving 29, and a new 12-person AI Engineering team is created under Engineering to build models and tooling for the platform.",
+    "epicentres": [
+      "eng-core",
+      "new-ai-engineering",
+      "ppl-ops"
+    ],
+    "graphChanges": {
+      "addNodes": [
+        {
+          "id": "new-ai-engineering",
+          "name": "AI Engineering",
+          "short": "AI",
+          "level": 2,
+          "kind": "team",
+          "parent": "eng",
+          "headcount": 12,
+          "description": "Builds machine-learning models and AI tooling for the routing engine, test automation and driver apps. Works closely with Routing Science and Infrastructure."
+        }
+      ],
+      "addEdges": [
+        {
+          "id": "n01",
+          "source": "new-ai-engineering",
+          "target": "eng-core",
+          "kind": "delivers",
+          "label": "supplies models and tooling to",
+          "weight": 0.6
+        },
+        {
+          "id": "n02",
+          "source": "new-ai-engineering",
+          "target": "eng-qa",
+          "kind": "supports",
+          "label": "supplies test automation to",
+          "weight": 0.4
+        },
+        {
+          "id": "n03",
+          "source": "eng-data",
+          "target": "new-ai-engineering",
+          "kind": "delivers",
+          "label": "supplies training data and models to",
+          "weight": 0.6
+        },
+        {
+          "id": "n04",
+          "source": "eng-infra",
+          "target": "new-ai-engineering",
+          "kind": "supports",
+          "label": "hosts model training for",
+          "weight": 0.7
+        }
+      ],
+      "removeNodes": [],
+      "resize": [
+        {
+          "id": "eng-core",
+          "headcount": 29
+        }
+      ]
+    },
+    "effects": [
+      {
+        "id": "fx01",
+        "node": "eng-core",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.82,
+        "title": "Parallel working capacity falls by 31%",
+        "reason": "With 13 of 42 engineers leaving, Core Platform drops from about 5 parallel work streams to 3, so the API refresh and the dispatcher app cannot move at the same time. Engineers stay for the 60 day notice period but must spend the last 30 days on handover.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-severance",
+            "quote": "at least 60 days written notice"
+          },
+          {
+            "type": "policy",
+            "id": "pol-severance",
+            "quote": "agrees a handover plan with the receiving team at least 30 days before the departure date"
+          }
+        ]
+      },
+      {
+        "id": "fx02",
+        "node": "eng-core",
+        "via": null,
+        "hop": 0,
+        "horizon": "long",
+        "polarity": "negative",
+        "strength": 0.55,
+        "title": "Key routing knowledge sits with too few people",
+        "reason": "When Core Platform lost 14 engineers to Routing Science, the team shipped fewer features for two quarters. Losing 13 more leaves several modules with a single owner, and later resignations are harder to absorb.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2023-09-routing-science-formed",
+            "quote": "A quarter of the team left for the new group"
+          }
+        ]
+      },
+      {
+        "id": "fx03",
+        "node": "eng-core",
+        "via": null,
+        "hop": 0,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.4,
+        "title": "Smaller team reviews code faster",
+        "reason": "At 29 people code review waits should fall, as they did after the 2023 split, and routine model tuning shifts to the AI team.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2023-09-routing-science-formed",
+            "quote": "code reviews took about 1.5 days instead of 3"
+          }
+        ]
+      },
+      {
+        "id": "fx04",
+        "node": "new-ai-engineering",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "First 4 months go on hiring and set-up",
+        "reason": "None of the 12 people exist yet. Each role needs hiring approval, an offer and about a month of start-up time, so little output is expected before the second quarter.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "approved headcount request signed by Planning & Budgets and the department head"
+          }
+        ]
+      },
+      {
+        "id": "fx05",
+        "node": "new-ai-engineering",
+        "via": null,
+        "hop": 0,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.72,
+        "title": "Models cut manual route tuning by a third",
+        "reason": "A dedicated team can train and ship models that tune routes automatically. Dispatchers would adjust about a third fewer routes by hand once the first two models are live.",
+        "evidence": []
+      },
+      {
+        "id": "fx06",
+        "node": "ppl-ops",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.84,
+        "title": "13 departures take about 39 days of staff time",
+        "reason": "Each of the 13 departures needs a 1:1 and a contract change, about 3 days of People Operations time each. The team has 7 people, so this is about 5 to 6 weeks of its capacity. Last year's 6 departures took 18 days.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-severance",
+            "quote": "a one-to-one meeting with every affected person"
+          },
+          {
+            "type": "event",
+            "id": "evt-2025-03-support-reduction",
+            "quote": "Each of the 6 departures needs a 1:1 and a contract change, about 3 days of People Operations time each"
+          }
+        ]
+      },
+      {
+        "id": "fx07",
+        "node": "ppl-ops",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.4,
+        "title": "Exits and internal transfers overlap",
+        "reason": "Affected engineers may apply for the new AI roles first, so People Operations runs a 30-day internal window while also processing exits.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-internal-transfer",
+            "quote": "may apply for open roles for 30 days before external advertising begins"
+          }
+        ]
+      },
+      {
+        "id": "fx08",
+        "node": "fin-payroll",
+        "via": "ppl-ops",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.62,
+        "title": "13 severance settlements inside 10 working days",
+        "reason": "With an average of 4 years of service, each person is owed about 12 weeks of salary. Payroll & Accounting calculates and pays 13 separate settlements.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-severance",
+            "quote": "4 weeks of salary plus 2 weeks for each full year of service"
+          }
+        ]
+      },
+      {
+        "id": "fx09",
+        "node": "fin-legal",
+        "via": "ppl-ops",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.6,
+        "title": "13 contract changes need review before notice",
+        "reason": "Legal & Compliance has 5 people and must clear every contract change before notice goes out, about 2 days per person, delaying other contract reviews by a fortnight.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-severance",
+            "quote": "reviews every contract change before notice is issued"
+          }
+        ]
+      },
+      {
+        "id": "fx10",
+        "node": "eng",
+        "via": "eng-core",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.35,
+        "title": "Delivery commitments have to be re-planned",
+        "reason": "The head of Engineering must reset the delivery dates promised to Product & Design and the Executive Office because Core Platform has 31% fewer engineers.",
+        "evidence": []
+      },
+      {
+        "id": "fx11",
+        "node": "ppl-ld",
+        "via": "eng-core",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "Reskilling plans for up to 13 people",
+        "reason": "Some affected engineers will ask to retrain for the AI roles. Learning & Development must build plans of up to 12 weeks, with 4 hours a week of study time, while also training the new AI hires.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-internal-transfer",
+            "quote": "Reskilling plans of up to 12 weeks are arranged by Learning & Development"
+          }
+        ]
+      },
+      {
+        "id": "fx12",
+        "node": "ppl-talent",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.6,
+        "title": "12 specialist roles to fill in about 9 months",
+        "reason": "AI specialists are scarce, so the 45 working day target is unlikely to hold. Last time recruiting was disrupted it took about 60 working days to rebuild a pipeline.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "Talent Acquisition targets 45 working days from approval to signed offer"
+          },
+          {
+            "type": "event",
+            "id": "evt-2024-06-hiring-freeze",
+            "quote": "The 45 working day target slipped to about 60 working days"
+          }
+        ]
+      },
+      {
+        "id": "fx13",
+        "node": "ppl-talent",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.28,
+        "title": "AI hiring pipeline is reused for later roles",
+        "reason": "Once the first specialists join, referrals and a tested job description shorten searches for the next AI roles.",
+        "evidence": []
+      },
+      {
+        "id": "fx14",
+        "node": "fin-fpa",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.3,
+        "title": "Plan absorbs 0.4m of one-off severance",
+        "reason": "Planning & Budgets must review 12 headcount requests and book about 0.4m of severance cost in the current year, which is above the threshold needing Executive Office sign-off.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "approved headcount request signed by Planning & Budgets and the department head"
+          },
+          {
+            "type": "policy",
+            "id": "pol-budget-approval",
+            "quote": "Budget changes above 250k need Executive Office approval"
+          }
+        ]
+      },
+      {
+        "id": "fx15",
+        "node": "fin-fpa",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.52,
+        "title": "Salary bill falls by about 300k a year",
+        "reason": "About 1.5m of yearly salary leaves with the 13 departures. The 12 AI roles cost about 1.2m, so the net saving is about 300k a year, and the severance is repaid in roughly 16 months.",
+        "evidence": []
+      },
+      {
+        "id": "fx16",
+        "node": "exec",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.3,
+        "title": "Layoff above 10 people needs Executive sign-off",
+        "reason": "Because 13 is more than 10, the Executive Office must approve the reduction before notices are issued, which adds a decision meeting and board explanation.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-severance",
+            "quote": "more than 10 employees needs Executive Office approval"
+          }
+        ]
+      },
+      {
+        "id": "fx17",
+        "node": "exec",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.45,
+        "title": "Board deadlines are met faster",
+        "reason": "If the AI team delivers the first models on time, the routing-engine milestone promised to the board can be met about one quarter earlier. This depends on hiring on time.",
+        "evidence": []
+      },
+      {
+        "id": "fx18",
+        "node": "eng-qa",
+        "via": "eng-core",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.45,
+        "title": "Fixes arrive late, test queue grows",
+        "reason": "With fewer engineers fixing failed tests, Quality Assurance waits longer for corrected builds and sign-off times stretch from 2 to about 4 days.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-release-quality",
+            "quote": "Quality Assurance sign-off within 3 working days of the build being delivered"
+          }
+        ]
+      },
+      {
+        "id": "fx19",
+        "node": "eng-qa",
+        "via": "new-ai-engineering",
+        "hop": 1,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.4,
+        "title": "Test automation cuts regression runs by a third",
+        "reason": "The AI team supplies tools that pick which tests to run for each change, so regression runs shorten once the tools are in place.",
+        "evidence": []
+      },
+      {
+        "id": "fx20",
+        "node": "cs-support",
+        "via": "eng-core",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.56,
+        "title": "Bug fixes take longer to ship",
+        "reason": "Escalated bugs wait in a smaller queue, so customers wait longer for fixes and agents have to send more holding replies.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-support-sla",
+            "quote": "escalated to Core Platform within 8 hours"
+          },
+          {
+            "type": "event",
+            "id": "evt-2025-03-support-reduction",
+            "quote": "Core Platform spent about a day a week asking customers for logs"
+          }
+        ]
+      },
+      {
+        "id": "fx21",
+        "node": "eng-data",
+        "via": "new-ai-engineering",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.4,
+        "title": "Routing Science spends 3 months mentoring",
+        "reason": "Routing Science must share its data pipelines and model code with the new team, taking about one day a week from its 14 people.",
+        "evidence": []
+      },
+      {
+        "id": "fx22",
+        "node": "eng-data",
+        "via": "new-ai-engineering",
+        "hop": 1,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.45,
+        "title": "Shared training pipeline lowers model costs",
+        "reason": "Both teams use one training pipeline, avoiding duplicate work and cutting cloud training cost by about a fifth.",
+        "evidence": []
+      },
+      {
+        "id": "fx23",
+        "node": "eng-infra",
+        "via": "new-ai-engineering",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "A GPU training setup must be built in 8 weeks",
+        "reason": "Infrastructure has to provision hosting for model training and a deploy pipeline for models, about 8 weeks for a team of 12 that already runs the rota.",
+        "evidence": []
+      },
+      {
+        "id": "fx24",
+        "node": "prod-pm",
+        "via": "eng-core",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.35,
+        "title": "Roadmap re-ranked to fit lower capacity",
+        "reason": "Product Management must drop or delay about 6 of 20 planned items because Core Platform cannot build them in parallel.",
+        "evidence": []
+      }
+    ]
+  }
+}

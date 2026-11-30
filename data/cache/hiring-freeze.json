@@ -1,0 +1,274 @@
+{
+  "prompt": "Freeze all hiring for the next two quarters",
+  "interpret": null,
+  "record": {
+    "id": "run-hiring-freeze",
+    "kind": "prediction",
+    "title": "Freeze all hiring for the next two quarters",
+    "category": "policy",
+    "summary": "No external roles are advertised for six months unless the Executive Office approves them in writing. About 20 open and planned roles stop.",
+    "epicentres": [
+      "ppl-talent",
+      "fin-fpa"
+    ],
+    "effects": [
+      {
+        "id": "fx01",
+        "node": "ppl-talent",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.78,
+        "title": "Recruiting stops: 8 recruiters, about 20 roles",
+        "reason": "Only roles approved by the Executive Office in writing may be advertised. Last time, a one-quarter freeze caused 9 of about 30 waiting candidates to accept other offers. A six-month freeze should lose more.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "only roles approved by the Executive Office in writing may be advertised"
+          },
+          {
+            "type": "event",
+            "id": "evt-2024-06-hiring-freeze",
+            "quote": "9 of them accepted other offers within a month"
+          }
+        ]
+      },
+      {
+        "id": "fx02",
+        "node": "ppl-talent",
+        "via": null,
+        "hop": 0,
+        "horizon": "long",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "Pipeline rebuild takes about 3 months afterwards",
+        "reason": "After two quarters the candidate lists are cold. The 45 working day target slipped to about 60 working days after the 2024 freeze, and a longer pause will take longer to recover.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "Talent Acquisition targets 45 working days from approval to signed offer"
+          }
+        ]
+      },
+      {
+        "id": "fx03",
+        "node": "fin-fpa",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "positive",
+        "strength": 0.62,
+        "title": "About 0.9m of salary cost is avoided",
+        "reason": "Twenty roles at about 90k a year, unfilled for six months, avoid roughly 0.9m of spending and keep the forecast steady.",
+        "evidence": []
+      },
+      {
+        "id": "fx04",
+        "node": "fin-fpa",
+        "via": null,
+        "hop": 0,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.28,
+        "title": "Six freeze reviews add about 6 days",
+        "reason": "The freeze must be reviewed every 4 weeks. Over six months that is 6 reviews with the head of People, about 1 day each.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "reviewed every 4 weeks by Planning & Budgets and the head of People"
+          }
+        ]
+      },
+      {
+        "id": "fx05",
+        "node": "eng",
+        "via": "ppl-talent",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.66,
+        "title": "Engineering misses 11 planned hires",
+        "reason": "Eleven of the roles are in engineering, about a tenth of the department, so the roadmap is cut to match the existing 106 people.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2024-06-hiring-freeze",
+            "quote": "Nine of the 14 frozen roles were engineering roles"
+          }
+        ]
+      },
+      {
+        "id": "fx06",
+        "node": "eng",
+        "via": "ppl-talent",
+        "hop": 1,
+        "horizon": "long",
+        "polarity": "positive",
+        "strength": 0.3,
+        "title": "Low-value work is dropped",
+        "reason": "Leaders choose what to stop, as in 2024 when 3 little-used internal tools were retired and 2 engineer-years were freed.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2024-06-hiring-freeze",
+            "quote": "3 internal tools with few users were retired"
+          }
+        ]
+      },
+      {
+        "id": "fx07",
+        "node": "sales",
+        "via": "ppl-talent",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "Sales capacity stays flat for six months",
+        "reason": "Open sales roles stay empty while quotas stay the same, so each rep carries about 10% more accounts.",
+        "evidence": []
+      },
+      {
+        "id": "fx08",
+        "node": "exec",
+        "via": "fin-fpa",
+        "hop": 1,
+        "horizon": "short",
+        "polarity": "positive",
+        "strength": 0.5,
+        "title": "Cash runway extends by about 6 weeks",
+        "reason": "Savings of about 0.9m give the Executive Office room to hold prices and avoid early payment demands.",
+        "evidence": []
+      },
+      {
+        "id": "fx09",
+        "node": "exec",
+        "via": "fin-fpa",
+        "hop": 1,
+        "horizon": "long",
+        "polarity": "negative",
+        "strength": 0.36,
+        "title": "Growth plan slips by about half a year",
+        "reason": "Without new engineers and reps, the targets in the board plan for new customers and for the routing upgrade move into the following year.",
+        "evidence": []
+      },
+      {
+        "id": "fx10",
+        "node": "eng-qa",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.62,
+        "title": "Sign-off times stretch beyond 3 days",
+        "reason": "Quality Assurance has 3 unfilled seats and the release schedule does not change, so 3-day sign-off is missed on larger builds.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-release-quality",
+            "quote": "Quality Assurance sign-off within 3 working days of the build being delivered"
+          }
+        ]
+      },
+      {
+        "id": "fx11",
+        "node": "eng-core",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.55,
+        "title": "Roadmap slips by two releases",
+        "reason": "Core Platform lacks 5 planned engineers, so major items move by about 4 weeks.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2024-06-hiring-freeze",
+            "quote": "the routing API refresh moved from the August release to the next one"
+          }
+        ]
+      },
+      {
+        "id": "fx12",
+        "node": "eng-core",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "long",
+        "polarity": "negative",
+        "strength": 0.42,
+        "title": "Overloaded engineers leave for other firms",
+        "reason": "Over six months, stretched engineers are more likely to resign, and the freeze blocks backfills, so the team shrinks further.",
+        "evidence": []
+      },
+      {
+        "id": "fx13",
+        "node": "eng-infra",
+        "via": "eng",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.5,
+        "title": "On-call rota comes close to its limit",
+        "reason": "Without two planned hires, engineers are on call about 1 week in 5, close to the maximum, and new volunteers are needed.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-oncall",
+            "quote": "No engineer may be on call for more than 1 week in 4"
+          }
+        ]
+      },
+      {
+        "id": "fx14",
+        "node": "sales-smb",
+        "via": "sales",
+        "hop": 2,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.46,
+        "title": "Two more territories go uncovered",
+        "reason": "Mid-Market Sales cannot fill its open seats, so regions without a rep get no outbound calls.",
+        "evidence": [
+          {
+            "type": "event",
+            "id": "evt-2024-06-hiring-freeze",
+            "quote": "Mid-Market Sales could not fill 2 of its 19 planned seats"
+          }
+        ]
+      },
+      {
+        "id": "fx15",
+        "node": "mkt-growth",
+        "via": "sales-smb",
+        "hop": 3,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.3,
+        "title": "More leads wait over a week for a call",
+        "reason": "Leads from campaigns sit unworked because there are fewer reps, so conversion falls.",
+        "evidence": []
+      },
+      {
+        "id": "fx16",
+        "node": "cs-support",
+        "via": "eng-qa",
+        "hop": 3,
+        "horizon": "short",
+        "polarity": "negative",
+        "strength": 0.34,
+        "title": "Leavers are not replaced; backlog grows",
+        "reason": "A backfill must be requested within 10 working days of resignation, and the freeze blocks it. With about 6 leavers in six months, Support loses roughly 15% of its agents without a replacement.",
+        "evidence": [
+          {
+            "type": "policy",
+            "id": "pol-hiring-approval",
+            "quote": "A backfill for a leaver must be requested within 10 working days of the resignation date"
+          }
+        ]
+      }
+    ]
+  }
+}
