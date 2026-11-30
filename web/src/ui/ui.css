@@ -836,6 +836,26 @@
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
+/* A quiet note that the lighter model answered: a half-lit dot and two small words. */
+.quick-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--bone-3);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  cursor: help;
+}
+.quick-hint::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: linear-gradient(90deg, var(--gold) 50%, transparent 50%);
+  opacity: 0.8;
+}
+
 .insp-title + .insp-meta,
 .insp-head + .insp-meta {
   margin-top: 11px;

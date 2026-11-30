@@ -49,6 +49,7 @@ export function ChangeSummary() {
   const record = useStore((s) => s.record)
   const playback = useStore((s) => s.playback)
   const source = useStore((s) => s.source)
+  const quick = useStore((s) => s.quick)
   const retrieved = useStore((s) => s.retrieved)
   const view = useStore((s) => s.view)
   const nodes = useStore((s) => s.nodes)
@@ -106,6 +107,14 @@ export function ChangeSummary() {
           </span>
         ) : null}
         {origin}
+        {quick ? (
+          <span
+            className="quick-hint"
+            title="The main model was busy, so the quicker model answered. It tends to list fewer knock-on effects."
+          >
+            quick model
+          </span>
+        ) : null}
       </p>
       {estimate ? (
         <p className="insp-caveat">Reasoned from the recorded past changes and policies. Not a validated forecast.</p>

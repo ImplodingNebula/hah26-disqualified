@@ -126,6 +126,8 @@ export type SimResult =
       source: 'saved' | 'model'
       provider?: string
       model?: string
+      /** The lighter model answered in place of the main one. */
+      quick?: boolean
       retrieved?: Retrieved[]
     }
 
