@@ -251,8 +251,10 @@ def simulate(prompt: str, placement: dict | None, proposal: dict | None) -> dict
     ctx = Context(company, policies, events)
 
     def ok(record, source, retrieved, provider=None, model=None):
+        # quick: the lighter model answered in place of the main one (it was busy or too slow).
+        quick = bool(model) and model != s.model and model == s.fast_model
         return {"status": "ok", "record": record, "source": source, "provider": provider,
-                "model": model, "retrieved": retrieved}
+                "model": model, "quick": quick, "retrieved": retrieved}
 
     hand = find_hand_run(d, norm)
     base_path = auto_path(d, norm)

@@ -90,5 +90,8 @@ def test_response_and_saved_run_name_the_model_that_answered(client, env, monkey
     body = client.post("/api/simulate", json={"prompt": "Freeze all hiring"}).json()
     assert provider.asked == [FAST, MAIN, FAST]
     assert body["status"] == "ok" and body["model"] == "gemini-3.5-flash-lite"
+    assert body["quick"] is True
+    again = client.post("/api/simulate", json={"prompt": "Freeze all hiring"}).json()
+    assert again["source"] == "saved" and again["quick"] is True  # the replay still says so
     saved = json.loads(next((data_dir / "cache").glob("auto-*.json")).read_text())
     assert saved["model"] == "gemini-3.5-flash-lite"

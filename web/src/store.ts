@@ -50,6 +50,8 @@ interface Store {
   // The active change.
   record: ImpactRecord | null
   source: Source | null
+  /** The lighter model wrote this prediction because the main one was busy. */
+  quick: boolean
   retrieved: Retrieved[]
   playback: Playback | null
   /** performance.now() when playback began; -1 = show the settled result at once; 0 = nothing. */
@@ -122,7 +124,7 @@ export function affectedOrder(playback: Playback | null, nodes: OrgNode[]): stri
 }
 
 export const useStore = create<Store>((set, get) => {
-  const show = (record: ImpactRecord, source: Source, retrieved: Retrieved[] = []) => {
+  const show = (record: ImpactRecord, source: Source, retrieved: Retrieved[] = [], quick = false) => {
     const company = get().company
     if (!company) return
     const graph = derive(company, record, null)
@@ -133,6 +135,7 @@ export const useStore = create<Store>((set, get) => {
       ...graph,
       record,
       source,
+      quick,
       retrieved,
       playback,
       playStart: still ? -1 : performance.now(),
@@ -165,6 +168,7 @@ export const useStore = create<Store>((set, get) => {
     layout: emptyLayout,
     record: null,
     source: null,
+    quick: false,
     retrieved: [],
     playback: null,
     playStart: 0,
@@ -189,7 +193,7 @@ export const useStore = create<Store>((set, get) => {
 
     replay: () => {
       const { record, source, retrieved } = get()
-      if (record && source) show(record, source, retrieved)
+      if (record && source) show(record, source, retrieved, get().quick)
     },
 
     clearRecord: () => {
@@ -200,6 +204,7 @@ export const useStore = create<Store>((set, get) => {
         ...derive(company, null, null),
         record: null,
         source: null,
+        quick: false,
         retrieved: [],
         playback: null,
         playStart: 0,
@@ -245,7 +250,7 @@ export const useStore = create<Store>((set, get) => {
       set({ status: 'thinking', message: null })
       try {
         const res = await simulate(text, !!get().health)
-        if (res.status === 'ok') return show(res.record, res.source, res.retrieved)
+        if (res.status === 'ok') return show(res.record, res.source, res.retrieved, res.quick)
         // The proposal adds a team: let the user place it before predicting.
         const company = get().company!
         const p = res.proposal
@@ -258,6 +263,7 @@ export const useStore = create<Store>((set, get) => {
           ...derive(company, null, placing),
           record: null,
           source: null,
+          quick: false,
           retrieved: [],
           playback: null,
           playStart: 0,
@@ -292,7 +298,7 @@ export const useStore = create<Store>((set, get) => {
           { level: placing.level, parent: placing.parent },
           placing.proposal,
         )
-        if (res.status === 'ok') show(res.record, res.source, res.retrieved)
+        if (res.status === 'ok') show(res.record, res.source, res.retrieved, res.quick)
         else throw new Error('The prediction did not return a result. Try again.')
       } catch (err) {
         fail(err)

@@ -58,6 +58,7 @@ def test_model_path_saves_and_replays_without_a_model(client, model, data_dir):
     model.replies = [{"addsNode": False, "node": None}, model_record()]
     first = client.post("/api/simulate", json={"prompt": "Freeze all hiring"}).json()
     assert first["status"] == "ok" and first["source"] == "model" and first["provider"] == "gemini"
+    assert first["quick"] is False  # the main model answered
     assert list((data_dir / "cache").glob("auto-*.json"))
     assert len(model.calls) == 2
     again = client.post("/api/simulate", json={"prompt": "freeze all hiring!"}).json()
