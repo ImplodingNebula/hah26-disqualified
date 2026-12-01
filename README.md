@@ -245,6 +245,7 @@ Team **disqualified**.
 | Suraj Singh (@ImplodingNebula) | Frontend and 3D impact graph, API and model integration |
 | Kamya                          | Pitch deck and presentation                             |
 | Samwin                         | Pitch deck and presentation                             |
+| Priyanshu (@prxcode)           | Retrieval evaluation, testing and documentation         |
 
 ---
 
