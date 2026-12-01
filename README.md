@@ -161,12 +161,24 @@ sentence nobody has seen before and produce a cascade. Around it sit two data la
   3. A unit carries at most three effects (a short-term loss and a long-term gain can coexist).
   4. No chain is longer than four steps.
   5. Policy quotes are exact substrings of the policy file; event evidence cites real past events.
-- **Automated tests.** 41 backend tests run without a network (`make test`), using a stand-in model that
+- **Automated tests.** 42 backend tests run without a network (`make test`), using a stand-in model that
   returns good, broken and partly broken answers. They cover the repair step, the retry, the saved-run
   replay, the team-placement flow, the fallback to the quick model and the error messages. Each check has
   a test that fails when the check is removed.
 - **Data validation.** `make validate` runs the same five rules over every hand-written past event and
   saved run, so the examples the model learns from obey the format the model is held to.
+- **Retrieval accuracy.** `make eval` measures the lookup offline. Each past event lists the policies
+  its effects cite; we query the lookup with the event's title and count how many of those policies
+  appear in the six sections sent to the model. With keyword ranking alone (no embeddings, no network):
+
+  | Metric (8 past events, 60 policy sections, top 6) | Lookup | Random pick of 6 |
+  | ------------------------------------------------- | ------ | ---------------- |
+  | Cited policies retrieved (recall)                 | 60%    | 48%              |
+  | Top-ranked section belongs to a cited policy      | 75%    | -                |
+
+  A short title is a hard query, so this is a floor: in the app the model also receives every past event
+  in full, and embeddings are blended in when available. A test fails if the lookup ever drops to the
+  random baseline.
 - **Live runs.** We ran real proposals through the Gemini API end to end and compared the two models.
   Every answer below passed validation, and every effect carried evidence.
 
@@ -228,11 +240,11 @@ The shaders, the layout of the graph, the keyword ranking and the validation rul
 
 Team **disqualified**.
 
-<!-- One row per team member. -->
-
 | Member                         | Role                                                    |
 | ------------------------------ | ------------------------------------------------------- |
 | Suraj Singh (@ImplodingNebula) | Frontend and 3D impact graph, API and model integration |
+| Kamya                          | Pitch deck and presentation                             |
+| Samwin                         | Pitch deck and presentation                             |
 
 ---
 
@@ -258,6 +270,7 @@ make api        # API on http://localhost:8000, reloads on change
 make web        # in a second terminal: frontend dev server
 make test       # API tests (no network needed)
 make validate   # check every event and saved run in data/ against the rules
+make eval       # measure policy lookup recall against the past events (offline)
 ```
 
 Run `make` from Git Bash; `make help` (or plain `make`) lists every command. If `web/dist` exists the API

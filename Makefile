@@ -2,7 +2,7 @@
 PY := api/.venv/Scripts/python
 
 .DEFAULT_GOAL := help
-.PHONY: help up down api web test validate
+.PHONY: help up down api web test validate eval
 
 help: ## Show this list of commands
 	@echo "Aftershock - run these from Git Bash, in the project root:"
@@ -28,3 +28,6 @@ test: ## Run the backend tests
 
 validate: ## Check every event and saved run in data/ against the format rules
 	cd api && ../$(PY) -m app.validate ../data
+
+eval: ## Measure the policy lookup against the policies each past event cites (offline)
+	cd api && ../$(PY) -m app.eval_retrieval ../data
